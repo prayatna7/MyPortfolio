@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Sports Speak</title><meta name="robots" content="noindex"><link rel="icon" href="newlogo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="sports.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="sports-config.js"></script></head><body>
+<header><div class="wrap"><a class="brand" href="sports.html"><img src="newlogo.png" alt="">Sports Speak</a>
+<a href="index.html">Portfolio</a><a href="https://youtube.com" target="_blank">YouTube</a>
+<button onclick="toggleTheme()">Light / dark</button></div></header>
+<main class="wrap narrow"><section>
+<p id="msg" role="status"></p>
+<form id="login"><h2>Sign in</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
+<div id="panel" hidden><form id="editor"><h2>Write a story</h2>
+<input name="title" placeholder="Title" required><input name="summary" placeholder="Short summary" required>
+<select name="category"><option>Cricket</option><option>Football</option><option>Other sports</option></select>
+<textarea name="body" rows="14" placeholder="Article text" required></textarea>
+<label>Cover image (under 2 MB)<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label><input name="published" type="checkbox"> Visible to everyone</label>
+<button>Save story</button><button type="button" id="fresh">Clear form</button></form>
+<h2>Your stories</h2><div id="mine"></div><button id="out">Sign out</button></div></section></main>
+<script>
+const form = $("#editor"), say = (t) => $("#msg").textContent = t;
+let editing = null;
+const reset = () => { form.reset(); editing = null; };
+async function show() {
+  const { data: { session } } = await db.auth.getSession();
+  $("#login").hidden = !!session; $("#panel").hidden = !session;
+  if (!session) return;
+  const { data, error } = await db.from("articles").select("*").order("created_at", { ascending: false });
+  if (error) return say(error.message);
+  $("#mine").replaceChildren(...data.map((a) => {
+    const row = el("div", "", "row"), edit = el("button", "Edit"), del = el("button", "Delete");
+    edit.onclick = () => { editing = a; ["title","summary","category","body"].forEach((k) => form.elements[k].value = a[k]); form.elements.published.checked = a.published; form.scrollIntoView(); };
+    del.onclick = async () => {
+      if (!confirm("Delete this story?")) return;
+      const { error } = await db.from("articles").delete().eq("id", a.id);
+      say(error ? error.message : "Deleted."); reset(); show();
+    };
+    row.append(el("span", a.title + (a.published ? "" : " (draft)")), edit, del);
+    return row;
+  }));
+}
+$("#login").onsubmit = async (e) => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+  say(error ? error.message : ""); show();
+};
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const f = form.elements, file = f.cover.files[0], button = e.submitter;
+  if (file && file.size > 2e6) return say("Choose an image under 2 MB.");
+  button.disabled = true; say("Saving…");
+  try {
+    const row = { title: f.title.value, summary: f.summary.value, category: f.category.value, body: f.body.value, published: f.published.checked };
+    if (file) {
+      const path = crypto.randomUUID() + "." + file.type.split("/")[1];
+      const { error } = await db.storage.from("covers").upload(path, file);
+      if (error) throw error;
+      row.cover_url = db.storage.from("covers").getPublicUrl(path).data.publicUrl;
+    }
+    const { error } = editing ? await db.from("articles").update(row).eq("id", editing.id).select().single() : await db.from("articles").insert(row).select().single();
+    if (error) throw error;
+    say("Saved."); reset(); show();
+  } catch (err) { say("Not saved: " + err.message); }
+  button.disabled = false;
+};
+$("#fresh").onclick = reset;
+$("#out").onclick = async () => { await db.auth.signOut(); reset(); show(); };
+if (db) show(); else say("Add your Supabase URL and key to sports-config.js first.");
+</script></body></html>

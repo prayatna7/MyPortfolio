@@ -1,0 +1,30 @@
+:root{--bg:#f7f9f6;--ink:#10231a;--pitch:#0e4a2f;--ball:#b3202a;--line:#cfd9d1;--card:#fff}
+:root[data-theme=dark]{--bg:#0c1711;--ink:#e9f1eb;--line:#2a3d31;--card:#13221a;--ball:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 'Source Serif 4',Georgia,serif}
+h1,h2,h3,.brand{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.1}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{background:var(--pitch);color:#fff;border-bottom:5px solid var(--ball)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding-block:14px}
+.brand{font-size:2rem;font-weight:700;margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand img{width:42px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--ball);color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+section{padding-block:40px}h2{font-size:2rem;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.stories{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.story{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
+.story h3{font-size:1.7rem}.story:first-child{grid-column:1/-1}.story:first-child h3{font-size:clamp(2rem,6vw,3.6rem)}
+.story:first-child img{max-height:480px}
+small{color:var(--ball);display:block}
+.players{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px}
+.players figure{flex:0 0 180px}.players img{width:180px;height:220px;object-fit:cover}
+.players h3{font-size:1.3rem;margin-top:8px}
+.narrow{max-width:720px}.narrow h1{font-size:clamp(2.2rem,7vw,3.5rem)}
+.body{white-space:pre-wrap;margin-top:22px;overflow-wrap:anywhere}
+form{display:grid;gap:12px}input,textarea,select{width:100%;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+input[type=checkbox]{width:auto}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{border-top:3px solid var(--pitch);padding:28px 0}
+[hidden]{display:none!important}
