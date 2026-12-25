@@ -17,6 +17,15 @@
   document.title = a.title + " | Sports Speak";
   $("#post").replaceChildren(el("small", a.category + ", " + day(a.created_at)), el("h1", a.title));
   if (a.cover_url) $("#post").append(Object.assign(el("img"), { src: a.cover_url, alt: "" }));
-  $("#post").append(el("div", a.body, "body"));
+  const box = el("div", "", "body");
+  box.innerHTML = a.body
+    .replace(/\r/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/^## (.+)$/gm, "<h3>$1</h3>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/==(.+?)==/g, "<mark>$1</mark>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/^- (.+)$/gm, "• $1");
+  $("#post").append(box);
 })();
 </script></body></html>

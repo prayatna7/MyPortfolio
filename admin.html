@@ -14,6 +14,7 @@
 <div id="panel" hidden><form id="editor"><h2>Write a story</h2>
 <input name="title" placeholder="Title" required><input name="summary" placeholder="Short summary" required>
 <select name="category"><option>Cricket</option><option>Football</option><option>Other sports</option></select>
+<div id="tools"><button type="button" data-a="**" data-b="**">Bold</button> <button type="button" data-a="*" data-b="*">Italic</button> <button type="button" data-a="==" data-b="==">Highlight</button> <button type="button" data-a="## " data-b="">Heading</button> <button type="button" data-a="- " data-b="">Bullet</button></div>
 <textarea name="body" rows="14" placeholder="Article text" required></textarea>
 <label>Cover image (under 2 MB)<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label><input name="published" type="checkbox"> Visible to everyone</label>
@@ -66,6 +67,16 @@ form.onsubmit = async (e) => {
   button.disabled = false;
 };
 $("#fresh").onclick = reset;
+$("#tools").onclick = (e) => {
+  const { a, b } = e.target.dataset;
+  if (a === undefined) return;
+  const t = form.elements.body, from = t.selectionStart, to = t.selectionEnd;
+  const text = t.value.slice(from, to);
+  const newLine = !b && from > 0 && t.value[from - 1] !== "\n" ? "\n" : "";
+  t.setRangeText(newLine + a + text + b, from, to, "end");
+  const end = from + newLine.length + a.length + text.length;
+  t.focus(); t.setSelectionRange(end, end);
+};
 $("#out").onclick = async () => { await db.auth.signOut(); reset(); show(); };
 if (db) show(); else say("Add your Supabase URL and key to sports-config.js first.");
 </script></body></html>
