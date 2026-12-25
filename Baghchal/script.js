@@ -90,6 +90,11 @@ function move(n) {
         }
     }
 
+    else if (goatSelected && box.innerHTML == goat) {
+        deleted.classList.remove("isselected");
+        box.classList.add("isselected");
+        previousIndex = n;
+    }
     else if (deleted && deleted.innerHTML == goat && goatSelected) {
 
         if (box.innerHTML == "") {
