@@ -28,3 +28,4 @@ input[type=checkbox]{width:auto}
 .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 footer{border-top:3px solid var(--pitch);padding:28px 0}
 [hidden]{display:none!important}
+.body figure{margin:16px 0}.body figcaption{font-size:.85em;color:var(--ball)}

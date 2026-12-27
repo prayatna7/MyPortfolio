@@ -14,7 +14,7 @@
 <div id="panel" hidden><form id="editor"><h2>Write a story</h2>
 <input name="title" placeholder="Title" required><input name="summary" placeholder="Short summary" required>
 <select name="category"><option>Cricket</option><option>Football</option><option>Other sports</option></select>
-<div id="tools"><button type="button" data-a="**" data-b="**">Bold</button> <button type="button" data-a="*" data-b="*">Italic</button> <button type="button" data-a="==" data-b="==">Highlight</button> <button type="button" data-a="## " data-b="">Heading</button> <button type="button" data-a="- " data-b="">Bullet</button></div>
+<div id="tools"><button type="button" data-a="**" data-b="**">Bold</button> <button type="button" data-a="*" data-b="*">Italic</button> <button type="button" data-a="++" data-b="++">Underline</button> <button type="button" data-a="==" data-b="==">Highlight</button> <button type="button" id="photo">Photo</button> <button type="button" data-a="## " data-b="">Heading</button> <button type="button" data-a="- " data-b="">Bullet</button></div>
 <textarea name="body" rows="14" placeholder="Article text" required></textarea>
 <label>Cover image (under 2 MB)<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label><input name="published" type="checkbox"> Visible to everyone</label>
@@ -67,6 +67,15 @@ form.onsubmit = async (e) => {
   button.disabled = false;
 };
 $("#fresh").onclick = reset;
+$("#photo").onclick = () => {
+  const url = (prompt("Paste the image link (starts with https://)") || "").trim();
+  if (!url) return;
+  if (!/^https:\/\/[^\s"'<>]+$/.test(url)) return say("Use a full https:// image link.");
+  const caption = (prompt("Caption or photo credit (optional)") || "").replace(/[\[\]\n]/g, "");
+  const t = form.elements.body;
+  t.setRangeText(`\n![${caption}](${url.replace(/\(/g, "%28").replace(/\)/g, "%29")})\n`, t.selectionStart, t.selectionEnd, "end");
+  t.focus();
+};
 $("#tools").onclick = (e) => {
   const { a, b } = e.target.dataset;
   if (a === undefined) return;

@@ -18,14 +18,23 @@
   $("#post").replaceChildren(el("small", a.category + ", " + day(a.created_at)), el("h1", a.title));
   if (a.cover_url) $("#post").append(Object.assign(el("img"), { src: a.cover_url, alt: "" }));
   const box = el("div", "", "body");
+  const photos = [];
   box.innerHTML = a.body
     .replace(/\r/g, "")
+    .replace(/!\[([^\]\n]*)\]\((https:\/\/[^\s"'<>]+)\)/g, (m, caption, url) => "\u0000" + (photos.push({ caption, url }) - 1) + "\u0000")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/^## (.+)$/gm, "<h3>$1</h3>")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/==(.+?)==/g, "<mark>$1</mark>")
+    .replace(/\+\+(.+?)\+\+/g, "<u>$1</u>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    .replace(/^- (.+)$/gm, "• $1");
+    .replace(/^- (.+)$/gm, "• $1")
+    .replace(/\u0000(\d+)\u0000/g, (m, i) => {
+      const fig = el("figure"), img = Object.assign(el("img"), { src: photos[i].url, alt: photos[i].caption });
+      fig.append(img);
+      if (photos[i].caption) fig.append(el("figcaption", photos[i].caption));
+      return fig.outerHTML;
+    });
   $("#post").append(box);
 })();
 </script></body></html>
