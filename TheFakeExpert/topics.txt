@@ -1,0 +1,25 @@
+TITLE: Venomics
+CATEGORY: Science
+DIFFICULTY: Medium
+HOOK: The study of the exact molecular cocktails inside venoms from spiders and other venomous animals.
+BRIEF: Scientists extract tiny droplets of venom using mild electrical pulses, then separate individual peptides using chromatography and mass spectrometry. Spider venoms can contain hundreds of unique neurotoxins that target specific nerve ion channels. Researchers repurpose these molecules to design non-opioid painkillers and targeted, eco-friendly pesticides.
+TITLE: Kintsugi
+CATEGORY: Art
+DIFFICULTY: Easy
+HOOK: The centuries-old Japanese art of repairing broken pottery with lacquer mixed with powdered gold.
+BRIEF: Rooted in the philosophy of wabi-sabi, kintsugi treats breakage and repair as part of an object's history rather than something to disguise. Artisans glue shards together with urushi lacquer harvested from tree sap, then dust the seams with gold, silver, or platinum powder. The technique gained popularity in late 15th-century Japan, reportedly after a shogun received an ugly metal-stapled repair on a prized tea bowl.
+TITLE: The Great Emu War
+CATEGORY: History
+DIFFICULTY: Easy
+HOOK: A 1932 Australian military operation deployed against tens of thousands of flightless birds.
+BRIEF: After World War I, struggling veterans farming Western Australia faced roughly 20,000 emus trampling fences and eating wheat crops. The military sent Major G.P.W. Meredith with two Lewis machine guns and 10,000 rounds of ammunition. The birds proved surprisingly fast, scattered into small guerrilla groups, and jammed the guns—forcing the army to withdraw after failing to stop them.
+TITLE: Shepard Tone
+CATEGORY: Music
+DIFFICULTY: Medium
+HOOK: An auditory illusion of a musical tone that seems to rise endlessly without ever getting higher.
+BRIEF: Created by cognitive scientist Roger Shepard in 1964, it layers several sine waves separated by exact octaves. As the pitch glides upward, the highest octave quietly fades out while a new low octave fades in at the bottom. Filmmakers like Christopher Nolan use Shepard tones heavily in scores such as Dunkirk and The Dark Knight to build relentless psychological tension.
+TITLE: Point Nemo
+CATEGORY: Geography
+DIFFICULTY: Easy
+HOOK: The spot in the ocean farther from any landmass than anywhere else on Earth.
+BRIEF: Located in the South Pacific Ocean, Point Nemo is about 2,688 kilometers (1,670 miles) from the nearest speck of land—Ducie Island, Motu Nui, and Maher Island. Because it is so remote, astronauts aboard the International Space Station are often closer to it than any human on Earth. Space agencies use this exact region as a 'spacecraft cemetery' to safely crash retired satellites and stations.
