@@ -3,23 +3,597 @@ CATEGORY: Science
 DIFFICULTY: Medium
 HOOK: The study of the exact molecular cocktails inside venoms from spiders and other venomous animals.
 BRIEF: Scientists extract tiny droplets of venom using mild electrical pulses, then separate individual peptides using chromatography and mass spectrometry. Spider venoms can contain hundreds of unique neurotoxins that target specific nerve ion channels. Researchers repurpose these molecules to design non-opioid painkillers and targeted, eco-friendly pesticides.
+
 TITLE: Kintsugi
 CATEGORY: Art
 DIFFICULTY: Easy
 HOOK: The centuries-old Japanese art of repairing broken pottery with lacquer mixed with powdered gold.
 BRIEF: Rooted in the philosophy of wabi-sabi, kintsugi treats breakage and repair as part of an object's history rather than something to disguise. Artisans glue shards together with urushi lacquer harvested from tree sap, then dust the seams with gold, silver, or platinum powder. The technique gained popularity in late 15th-century Japan, reportedly after a shogun received an ugly metal-stapled repair on a prized tea bowl.
+
 TITLE: The Great Emu War
 CATEGORY: History
 DIFFICULTY: Easy
 HOOK: A 1932 Australian military operation deployed against tens of thousands of flightless birds.
 BRIEF: After World War I, struggling veterans farming Western Australia faced roughly 20,000 emus trampling fences and eating wheat crops. The military sent Major G.P.W. Meredith with two Lewis machine guns and 10,000 rounds of ammunition. The birds proved surprisingly fast, scattered into small guerrilla groups, and jammed the guns—forcing the army to withdraw after failing to stop them.
+
 TITLE: Shepard Tone
 CATEGORY: Music
 DIFFICULTY: Medium
 HOOK: An auditory illusion of a musical tone that seems to rise endlessly without ever getting higher.
 BRIEF: Created by cognitive scientist Roger Shepard in 1964, it layers several sine waves separated by exact octaves. As the pitch glides upward, the highest octave quietly fades out while a new low octave fades in at the bottom. Filmmakers like Christopher Nolan use Shepard tones heavily in scores such as Dunkirk and The Dark Knight to build relentless psychological tension.
+
 TITLE: Point Nemo
 CATEGORY: Geography
 DIFFICULTY: Easy
 HOOK: The spot in the ocean farther from any landmass than anywhere else on Earth.
 BRIEF: Located in the South Pacific Ocean, Point Nemo is about 2,688 kilometers (1,670 miles) from the nearest speck of land—Ducie Island, Motu Nui, and Maher Island. Because it is so remote, astronauts aboard the International Space Station are often closer to it than any human on Earth. Space agencies use this exact region as a 'spacecraft cemetery' to safely crash retired satellites and stations.
+
+TITLE: Tardigrades
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: Microscopic eight-legged animals that can survive the vacuum of space.
+BRIEF: Often called water bears, tardigrades are usually less than a millimetre long. When their surroundings dry out, many species curl into a shrivelled state called a tun and nearly stop their metabolism. In 2007, dried tardigrades were exposed to open space on the FOTON-M3 mission, and some revived and reproduced afterwards.
+
+TITLE: Mycorrhizal Networks
+CATEGORY: Science
+DIFFICULTY: Medium
+HOOK: The underground partnership between fungi and plant roots.
+BRIEF: Thread-like fungal hyphae extend far beyond a plant's roots, gathering water and phosphorus in exchange for sugars made by photosynthesis. A single fungus can connect several plants, inspiring the nickname "Wood Wide Web". Scientists still debate how much trees actually share resources or signals through these links.
+
+TITLE: CRISPR
+CATEGORY: Science
+DIFFICULTY: Medium
+HOOK: A gene-editing tool borrowed from the immune system of bacteria.
+BRIEF: Bacteria store snippets of viral DNA to recognise future invaders. Researchers adapted this system, using a guide RNA to lead the Cas9 enzyme to a chosen DNA sequence and cut it. Emmanuelle Charpentier and Jennifer Doudna received the 2020 Nobel Prize in Chemistry for developing the method.
+
+TITLE: Cherenkov Radiation
+CATEGORY: Science
+DIFFICULTY: Hard
+HOOK: The eerie blue glow seen in water around nuclear reactor cores.
+BRIEF: It appears when a charged particle moves through a material faster than light travels in that material. The effect creates a cone of light, similar to the shockwave of a sonic boom. Giant detectors such as Japan's Super-Kamiokande use it to spot elusive neutrinos.
+
+TITLE: Bioluminescence
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: The ability of living things to produce their own light.
+BRIEF: Fireflies, anglerfish, some fungi and many plankton glow through chemical reactions, usually involving a molecule called luciferin and an enzyme. Animals use the light to attract mates, lure prey or confuse predators. In the deep sea, blue-green light is especially common because it travels well through water.
+
+TITLE: Slime Moulds
+CATEGORY: Science
+DIFFICULTY: Medium
+HOOK: Brainless organisms that can find efficient routes through a maze.
+BRIEF: Physarum polycephalum is a giant single cell containing many nuclei, and it is neither a plant, animal nor fungus. It spreads out to search for food, then strengthens the most useful tubes. In a 2010 experiment, oat flakes placed like cities around Tokyo led it to build a network resembling the region's railways.
+
+TITLE: Dendrochronology
+CATEGORY: Science
+DIFFICULTY: Medium
+HOOK: The science of reading history from tree rings.
+BRIEF: Many trees add one growth ring each year, with width shaped by rainfall and temperature. By matching overlapping patterns from living trees, old beams and buried logs, experts build timelines stretching back thousands of years. The records help date buildings and calibrate radiocarbon dating.
+
+TITLE: The Dancing Plague
+CATEGORY: History
+DIFFICULTY: Easy
+HOOK: A 1518 outbreak in which people danced for days without being able to stop.
+BRIEF: In Strasbourg, a woman often identified as Frau Troffea began dancing in the street, and many others soon joined. Authorities made things worse by providing a stage and musicians. Historians have suggested stress-induced mass hysteria, while the once popular ergot poisoning theory is widely doubted.
+
+TITLE: Antikythera Mechanism
+CATEGORY: History
+DIFFICULTY: Medium
+HOOK: An ancient Greek geared device often described as the first analogue computer.
+BRIEF: Recovered from a shipwreck off the island of Antikythera in 1901, the corroded bronze object contains at least 30 gears. Turning it modelled the movements of the Sun and Moon and predicted eclipses. It also tracked the four-year cycle of athletic games, including the Olympics.
+
+TITLE: The Great Molasses Flood
+CATEGORY: History
+DIFFICULTY: Easy
+HOOK: A deadly wave of syrup that swept through Boston in 1919.
+BRIEF: A huge storage tank in the North End burst, releasing about 2.3 million gallons of molasses. The wave crushed buildings, killed 21 people and injured about 150. Lawsuits found the tank poorly built, and the case helped push for stricter engineering oversight.
+
+TITLE: Voynich Manuscript
+CATEGORY: History
+DIFFICULTY: Medium
+HOOK: An illustrated book written in a script nobody has managed to read.
+BRIEF: Its vellum has been radiocarbon dated to the early 15th century. Pages show unidentified plants, star charts and bathing figures. Named after book dealer Wilfrid Voynich, who acquired it in 1912, it is now kept at Yale University's Beinecke Library.
+
+TITLE: Operation Mincemeat
+CATEGORY: History
+DIFFICULTY: Medium
+HOOK: A wartime trick that used a dead man to fool Hitler's forces.
+BRIEF: In 1943, British intelligence dressed a body as a Royal Marines officer named William Martin and released it off Spain. It carried fake letters suggesting the Allies would attack Greece and Sardinia rather than Sicily. German commanders took the bait and moved some forces away.
+
+TITLE: Terracotta Army
+CATEGORY: History
+DIFFICULTY: Easy
+HOOK: Thousands of life-sized clay soldiers buried to guard China's first emperor.
+BRIEF: Farmers digging a well near Xi'an discovered the figures in 1974. They were made for the tomb complex of Qin Shi Huang, who died in 210 BCE. The faces vary widely, and the soldiers were originally painted in bright colours.
+
+TITLE: The Cadaver Synod
+CATEGORY: History
+DIFFICULTY: Hard
+HOOK: A trial in which a dead pope was put in the dock.
+BRIEF: In 897, Pope Stephen VI had the body of his predecessor Formosus dug up, dressed in papal robes and seated for judgement. The corpse was found guilty, three blessing fingers were cut off and it was eventually thrown into the Tiber. Public anger soon turned against Stephen.
+
+TITLE: Lake Baikal
+CATEGORY: Geography
+DIFFICULTY: Easy
+HOOK: The deepest lake on Earth.
+BRIEF: Located in Siberia, Baikal reaches a depth of about 1,640 metres and holds roughly a fifth of the world's unfrozen surface fresh water. It is about 25 million years old. Its many unique species include the nerpa, a freshwater seal.
+
+TITLE: Darvaza Gas Crater
+CATEGORY: Geography
+DIFFICULTY: Medium
+HOOK: A fiery pit in Turkmenistan nicknamed the "Door to Hell".
+BRIEF: The crater in the Karakum Desert is about 70 metres wide. A popular account says Soviet engineers set leaking gas alight in 1971, expecting it to burn out quickly, though records of its origin are unclear. It burned for decades, drawing adventurous tourists.
+
+TITLE: Socotra
+CATEGORY: Geography
+DIFFICULTY: Medium
+HOOK: A Yemeni island with plants that look as if they belong on another planet.
+BRIEF: Long isolation in the Arabian Sea allowed many species to evolve that live nowhere else. Its most famous is the dragon's blood tree, shaped like an umbrella and known for its red resin. UNESCO listed the archipelago as a World Heritage Site in 2008.
+
+TITLE: Bir Tawil
+CATEGORY: Geography
+DIFFICULTY: Hard
+HOOK: A patch of desert that no country claims.
+BRIEF: This area of about 2,000 square kilometres lies between Egypt and Sudan. Two different colonial-era boundary lines mean that claiming Bir Tawil would weaken either country's claim to the more valuable Halaib Triangle. Various private individuals have declared kingdoms there without recognition.
+
+TITLE: Mount Roraima
+CATEGORY: Geography
+DIFFICULTY: Medium
+HOOK: A flat-topped mountain rising where Venezuela, Brazil and Guyana meet.
+BRIEF: Roraima is a tepui, a table-like sandstone mountain with steep cliffs. Its rocks are nearly two billion years old, and its rainy summit hosts unusual plants and tiny black toads. It is often linked to the setting of Arthur Conan Doyle's The Lost World.
+
+TITLE: Diomede Islands
+CATEGORY: Geography
+DIFFICULTY: Medium
+HOOK: Two islands less than 4 kilometres apart but almost a day apart on the calendar.
+BRIEF: Big Diomede belongs to Russia and Little Diomede to the United States. The International Date Line runs between them in the Bering Strait. This earns them the nicknames Tomorrow Island and Yesterday Island.
+
+TITLE: Pointillism
+CATEGORY: Art
+DIFFICULTY: Easy
+HOOK: A painting technique that builds images from small dots of colour.
+BRIEF: Georges Seurat and Paul Signac developed it in France in the 1880s. Placed side by side, the dots blend in the viewer's eye when seen from a distance. Seurat's A Sunday Afternoon on the Island of La Grande Jatte took about two years to complete.
+
+TITLE: Madhubani Painting
+CATEGORY: Art
+DIFFICULTY: Medium
+HOOK: A vivid folk art from the Mithila region of India and Nepal.
+BRIEF: Traditionally painted by women on walls and floors for festivals and weddings, it features gods, fish, peacocks and dense patterns. Artists have used fingers, twigs and brushes with natural pigments. It moved widely onto paper after a severe drought in the 1960s, creating a source of income.
+
+TITLE: Trompe-l'oeil
+CATEGORY: Art
+DIFFICULTY: Medium
+HOOK: Paintings designed to trick the eye into seeing real objects.
+BRIEF: The French term means "deceive the eye". Artists use shading and perspective to create false windows, domes or objects that seem to leave the frame. An ancient story says Zeuxis painted grapes so lifelike that birds tried to peck them.
+
+TITLE: Día de los Muertos
+CATEGORY: Culture
+DIFFICULTY: Easy
+HOOK: A Mexican celebration that welcomes the spirits of loved ones home.
+BRIEF: Held mainly on 1 and 2 November, it blends Indigenous and Catholic traditions. Families build altars called ofrendas with photos, food, candles and marigolds. Sugar skulls and cheerful skeleton figures treat death as part of life.
+
+TITLE: Silbo Gomero
+CATEGORY: Culture
+DIFFICULTY: Hard
+HOOK: A whistled form of Spanish used on a Canary Island.
+BRIEF: On La Gomera, whistlers turn speech into changes of pitch and breaks in sound. Messages can carry across deep ravines for several kilometres. It is taught in local schools, and UNESCO recognised it as intangible cultural heritage in 2009.
+
+TITLE: Foley Art
+CATEGORY: Movies
+DIFFICULTY: Medium
+HOOK: The craft of recreating everyday film sounds in a studio.
+BRIEF: Named after sound pioneer Jack Foley, performers watch the picture and act out footsteps, rustling clothes and handled objects. Snapping celery can stand in for breaking bones. Coconut shells are a classic substitute for horse hooves.
+
+TITLE: The Dolly Zoom
+CATEGORY: Movies
+DIFFICULTY: Medium
+HOOK: A camera trick that makes the background seem to stretch or close in.
+BRIEF: The camera moves towards or away from a subject while the lens zooms the opposite way. The subject stays about the same size as the perspective warps. Alfred Hitchcock's Vertigo made it famous, and Jaws used it for a memorable beach shock.
+
+TITLE: Stop Motion
+CATEGORY: Movies
+DIFFICULTY: Easy
+HOOK: Animation made by moving real objects one tiny step at a time.
+BRIEF: Animators photograph a puppet, adjust it slightly and shoot again. At 24 frames per second, one minute of film needs up to 1,440 frames, though each pose is often held for two. Coraline and the Wallace and Gromit films use this method.
+
+TITLE: The Wilhelm Scream
+CATEGORY: Movies
+DIFFICULTY: Medium
+HOOK: One recorded yell that has turned up in hundreds of films.
+BRIEF: It was recorded for the 1951 western Distant Drums and later named after a character in The Charge at Feather River. Sound designer Ben Burtt used it in Star Wars, turning it into an industry in-joke. It is widely attributed to actor and singer Sheb Wooley.
+
+TITLE: The MacGuffin
+CATEGORY: Movies
+DIFFICULTY: Medium
+HOOK: The object everyone in a story chases, even if it barely matters.
+BRIEF: Alfred Hitchcock popularised the term for a device that drives the plot. It might be secret plans, a jewel or a mysterious briefcase. The statuette in The Maltese Falcon is a classic example.
+
+TITLE: The Googly
+CATEGORY: Sports (Cricket)
+DIFFICULTY: Medium
+HOOK: A leg-spinner's delivery that turns the opposite way to what the batter expects.
+BRIEF: Bowled out of the back of the hand, it spins into a right-handed batter instead of away. English cricketer Bernard Bosanquet developed it around 1900. In Australia it is also called the "wrong'un" or "bosie".
+
+TITLE: Duckworth-Lewis-Stern Method
+CATEGORY: Sports (Cricket)
+DIFFICULTY: Hard
+HOOK: The maths used to set fair targets in rain-hit limited-overs matches.
+BRIEF: Statisticians Frank Duckworth and Tony Lewis devised the original system in the 1990s. It treats overs remaining and wickets in hand as resources a batting side can use. Steven Stern later updated it, and his name was added in 2014.
+
+TITLE: Bodyline
+CATEGORY: Sports (Cricket)
+DIFFICULTY: Medium
+HOOK: A bowling tactic that caused a diplomatic row between England and Australia.
+BRIEF: During the 1932–33 Ashes, England captain Douglas Jardine had fast bowlers aim short balls at batters' bodies, with fielders packed on the leg side. The plan targeted Don Bradman's heavy scoring. Laws were later changed to restrict such tactics.
+
+TITLE: The Panenka
+CATEGORY: Sports (Football)
+DIFFICULTY: Easy
+HOOK: A penalty gently chipped down the middle of the goal.
+BRIEF: Antonín Panenka made it famous for Czechoslovakia in the 1976 European Championship final. His shot won the shootout against West Germany. It relies on the goalkeeper diving early, and looks embarrassing when the keeper stays put.
+
+TITLE: Total Football
+CATEGORY: Sports (Football)
+DIFFICULTY: Medium
+HOOK: A tactical style in which outfield players freely swap positions.
+BRIEF: It is closely linked with Ajax and the Netherlands in the 1970s under coach Rinus Michels. When one player left a position, a teammate filled it. Johan Cruyff was its most celebrated performer.
+
+TITLE: The Offside Trap
+CATEGORY: Sports (Football)
+DIFFICULTY: Medium
+HOOK: A coordinated step forward that catches attackers in an illegal position.
+BRIEF: Defenders move up together just before a pass is played. If timed well, the attacker is left closer to the goal line than the ball and the second-last opponent. One slow defender can ruin the trap and leave the goalkeeper exposed.
+
+TITLE: Fosbury Flop
+CATEGORY: Sports (Athletics)
+DIFFICULTY: Easy
+HOOK: The backwards leap that changed the high jump.
+BRIEF: American Dick Fosbury won gold at the 1968 Mexico City Olympics by going over the bar head first, on his back. Softer landing mats made the style practical. It soon became the standard technique at elite level.
+
+TITLE: Curling Sweeping
+CATEGORY: Sports (Winter)
+DIFFICULTY: Medium
+HOOK: Why athletes furiously brush the ice in front of a sliding stone.
+BRIEF: Sweeping slightly warms and smooths the pebbled ice, reducing friction. This helps the granite stone travel farther and curl less. Teammates shout instructions as they judge its speed and line.
+
+TITLE: Kabaddi
+CATEGORY: Sports
+DIFFICULTY: Easy
+HOOK: A contact sport where a raider must tag opponents and escape.
+BRIEF: Popular in South Asia, the standard indoor game has seven players per side on court. The raider traditionally chants "kabaddi" to show they are not taking a new breath. Defenders try to tackle and hold the raider before they return.
+
+TITLE: Theremin
+CATEGORY: Music
+DIFFICULTY: Medium
+HOOK: An electronic instrument played without touching it.
+BRIEF: Russian inventor Leon Theremin created it around 1920. One antenna responds to hand distance to control pitch, while another controls volume. Its wavering sound became associated with science fiction and suspense films.
+
+TITLE: Tuvan Throat Singing
+CATEGORY: Music
+DIFFICULTY: Hard
+HOOK: A vocal art in which one singer produces two or more audible pitches.
+BRIEF: Known as khoomei in Tuva, it pairs a low drone with high, whistle-like overtones. Singers shape the mouth and throat to emphasise particular harmonics. Its styles often evoke wind, water and the sounds of the steppe.
+
+TITLE: Perfect Pitch
+CATEGORY: Music
+DIFFICULTY: Easy
+HOOK: The rare ability to name a musical note without any reference.
+BRIEF: Also called absolute pitch, it lets some people identify the note of a car horn or doorbell. Early musical training is strongly associated with it. It is reported more often among speakers of some tonal languages.
+
+TITLE: Rosetta Stone
+CATEGORY: Language
+DIFFICULTY: Easy
+HOOK: The slab that helped unlock Egyptian hieroglyphs.
+BRIEF: Found in 1799 during Napoleon's Egyptian campaign, it carries a decree in hieroglyphic, Demotic and Greek scripts. Scholars used the Greek as a key. Jean-François Champollion announced his breakthrough in 1822.
+
+TITLE: Esperanto
+CATEGORY: Language
+DIFFICULTY: Easy
+HOOK: A language invented to help people of different nations communicate.
+BRIEF: L. L. Zamenhof published it in 1887. Its grammar is highly regular, and much of its vocabulary comes from European languages. A worldwide community still uses it in books, music and annual congresses.
+
+TITLE: Fugu
+CATEGORY: Food
+DIFFICULTY: Medium
+HOOK: A Japanese delicacy made from potentially deadly pufferfish.
+BRIEF: Some organs contain tetrodotoxin, a nerve poison with no known antidote. Chefs need special training and a licence to prepare the fish. It is often served as sashimi sliced so thinly the plate shows through.
+
+TITLE: Miracle Fruit
+CATEGORY: Food
+DIFFICULTY: Medium
+HOOK: A small red berry that makes sour foods taste sweet.
+BRIEF: The West African fruit contains a protein called miraculin. It binds to sweet taste receptors and activates them in acidic conditions. For a while afterwards, a lemon can taste like lemonade.
+
+TITLE: Enigma Machine
+CATEGORY: Technology
+DIFFICULTY: Medium
+HOOK: The German cipher device whose codes were cracked in secret.
+BRIEF: Rotating wheels changed the letter substitution with every key press. Polish mathematicians, including Marian Rejewski, first broke it in the 1930s. Their work helped Alan Turing and others at Bletchley Park during the Second World War.
+
+TITLE: QR Codes
+CATEGORY: Technology
+DIFFICULTY: Easy
+HOOK: Square patterns first designed to track car parts.
+BRIEF: Masahiro Hara's team at Denso Wave introduced them in Japan in 1994. Large corner squares help scanners find the code's position and angle. Built-in error correction means some damaged codes can still be read.
+
+TITLE: Svalbard Seed Vault
+CATEGORY: Environment
+DIFFICULTY: Easy
+HOOK: A frozen backup of the world's crop seeds inside an Arctic mountain.
+BRIEF: Opened in 2008 on a Norwegian island, it stores duplicate samples from gene banks around the world. Seeds are kept at about minus 18 degrees Celsius. Researchers made the first major withdrawal after war disrupted a seed bank in Syria.
+
+TITLE: Black Holes
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: Regions of space where gravity is so strong that not even light escapes.
+BRIEF: Many form when massive stars collapse at the end of their lives. The boundary of no return is called the event horizon. In 2019, the Event Horizon Telescope collaboration released the first image of a black hole's shadow, in the galaxy M87.
+
+TITLE: Photosynthesis
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: The process that lets plants make food from sunlight.
+BRIEF: Chlorophyll inside chloroplasts captures light energy. Plants use it to turn carbon dioxide and water into sugar, releasing oxygen along the way. This process supplies most of the oxygen in our atmosphere and supports nearly every food chain.
+
+TITLE: Plate Tectonics
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: The theory that Earth's outer shell is broken into slowly moving pieces.
+BRIEF: The plates move a few centimetres a year. Where they collide, separate or slide past each other, they create mountains, ocean ridges, earthquakes and volcanoes. Alfred Wegener's earlier idea of continental drift helped pave the way.
+
+TITLE: Placebo Effect
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: Feeling better after a treatment that has no active ingredient.
+BRIEF: Expectation and past experience can change how people perceive pain, nausea and other symptoms. Trials often give some participants a dummy treatment for comparison. The harmful counterpart, caused by negative expectations, is called the nocebo effect.
+
+TITLE: Exoplanets
+CATEGORY: Science
+DIFFICULTY: Easy
+HOOK: Planets that orbit stars beyond our Sun.
+BRIEF: In 1995, Michel Mayor and Didier Queloz announced a planet circling the Sun-like star 51 Pegasi. Astronomers often find such worlds by watching a star dim as a planet passes in front. Thousands have now been confirmed.
+
+TITLE: Pompeii
+CATEGORY: History
+DIFFICULTY: Easy
+HOOK: A Roman town frozen in time by a volcano.
+BRIEF: Mount Vesuvius erupted in 79 CE and buried Pompeii under ash and pumice. Excavations revealed streets, frescoes, shops and graffiti. Plaster poured into hollows in the ash preserved the shapes of victims.
+
+TITLE: The Silk Road
+CATEGORY: History
+DIFFICULTY: Easy
+HOOK: A web of trade routes linking East Asia with the Mediterranean.
+BRIEF: Caravans carried silk, spices, horses and glass across deserts and mountains. Few traders travelled the whole distance, as goods passed through many hands. Religions, technologies and diseases travelled along the routes too.
+
+TITLE: Tulip Mania
+CATEGORY: History
+DIFFICULTY: Medium
+HOOK: A Dutch craze that sent flower bulb prices soaring.
+BRIEF: In the 1630s, rare tulip bulbs with striped petals became prized status symbols. Some contracts reached the price of a house before the market collapsed in 1637. Historians now argue the wider economic damage was often exaggerated.
+
+TITLE: The Year Without a Summer
+CATEGORY: History
+DIFFICULTY: Medium
+HOOK: A year when snow and frost struck in the middle of summer.
+BRIEF: The 1815 eruption of Mount Tambora in Indonesia spread particles that cooled the climate. In 1816, crops failed across parts of Europe and North America. Gloomy weather kept Mary Shelley's circle indoors, where she began Frankenstein.
+
+TITLE: Mary Celeste
+CATEGORY: History
+DIFFICULTY: Medium
+HOOK: A ship found sailing with nobody on board.
+BRIEF: In December 1872, the American brigantine was discovered adrift between the Azores and Portugal. Its cargo of alcohol and the crew's belongings were largely in place, but the lifeboat was gone. The fate of the ten people aboard remains unknown.
+
+TITLE: Mariana Trench
+CATEGORY: Geography
+DIFFICULTY: Easy
+HOOK: The deepest ocean trench on Earth.
+BRIEF: This crescent-shaped trench lies in the western Pacific. Its deepest point, Challenger Deep, is nearly 11,000 metres down. Jacques Piccard and Don Walsh first reached it in the bathyscaphe Trieste in 1960.
+
+TITLE: Dead Sea
+CATEGORY: Geography
+DIFFICULTY: Easy
+HOOK: A salt lake where people float with ease.
+BRIEF: Bordered by Jordan, Israel and the West Bank, its shore is the lowest on land. The water is roughly ten times saltier than the ocean. Its level has been falling for decades as incoming water is diverted.
+
+TITLE: Salar de Uyuni
+CATEGORY: Geography
+DIFFICULTY: Medium
+HOOK: The world's largest salt flat, which turns into a giant mirror.
+BRIEF: Located in southwestern Bolivia, it covers about 10,000 square kilometres. After rain, a thin sheet of water reflects the sky. Brine beneath the crust holds large reserves of lithium.
+
+TITLE: Giant's Causeway
+CATEGORY: Geography
+DIFFICULTY: Easy
+HOOK: Thousands of stone columns stepping into the sea in Northern Ireland.
+BRIEF: Ancient lava cooled and cracked into mostly hexagonal pillars about 60 million years ago. Legend says the giant Finn McCool built it to reach a rival in Scotland. It is a UNESCO World Heritage Site.
+
+TITLE: Oymyakon
+CATEGORY: Geography
+DIFFICULTY: Medium
+HOOK: One of the coldest permanently inhabited places on Earth.
+BRIEF: This Siberian village has recorded temperatures below minus 67 degrees Celsius. Frozen ground makes plumbing and farming difficult. Residents rely heavily on meat and fish, and drivers may leave engines running in deep winter.
+
+TITLE: Origami
+CATEGORY: Art
+DIFFICULTY: Easy
+HOOK: The art of turning a flat sheet of paper into shapes by folding.
+BRIEF: The Japanese name joins words for folding and paper. The crane is a well-known symbol of hope, linked to the story of Sadako Sasaki. Folding principles also help engineers design solar panels and medical devices.
+
+TITLE: Cubism
+CATEGORY: Art
+DIFFICULTY: Medium
+HOOK: An art movement that showed objects from several angles at once.
+BRIEF: Pablo Picasso and Georges Braque pioneered it in the early twentieth century. They broke subjects into flat, geometric planes instead of copying a single viewpoint. The approach strongly influenced later abstract art.
+
+TITLE: Ukiyo-e
+CATEGORY: Art
+DIFFICULTY: Medium
+HOOK: Japanese pictures of the "floating world".
+BRIEF: These woodblock prints and paintings flourished during the Edo period. Popular subjects included actors, beauties and landscapes. Hokusai's The Great Wave off Kanagawa is the most famous example, and such prints inspired European painters.
+
+TITLE: Warli Art
+CATEGORY: Art
+DIFFICULTY: Medium
+HOOK: Simple white figures that tell stories of village life in India.
+BRIEF: The Warli people of Maharashtra traditionally paint with rice paste on earthen walls. Circles, triangles and lines form dancers, animals and farmers. A spiral of figures circling a musician is a favourite scene.
+
+TITLE: Haka
+CATEGORY: Culture
+DIFFICULTY: Easy
+HOOK: A powerful Māori performance of chanting and movement.
+BRIEF: Performers stamp, slap their bodies and use fierce facial expressions. Haka mark welcomes, funerals, celebrations and challenges. New Zealand's All Blacks made the haka Ka Mate known around the world.
+
+TITLE: Holi
+CATEGORY: Culture
+DIFFICULTY: Easy
+HOOK: The Hindu spring festival famous for clouds of coloured powder.
+BRIEF: People throw powders and water and share sweets such as gujiya. Bonfires the night before recall the story of Prahlad and Holika. The festival celebrates spring and the victory of good over evil.
+
+TITLE: Hanami
+CATEGORY: Culture
+DIFFICULTY: Easy
+HOOK: The Japanese custom of gathering to admire blossoms.
+BRIEF: Friends and colleagues picnic beneath flowering cherry trees each spring. Forecasts track the blooming front as it moves across the country. The short life of the flowers is a reminder of impermanence.
+
+TITLE: La Tomatina
+CATEGORY: Culture
+DIFFICULTY: Easy
+HOOK: A giant tomato fight held in a Spanish town.
+BRIEF: Buñol, near Valencia, hosts it on the last Wednesday of August. Trucks deliver tonnes of ripe tomatoes for participants to squash and throw. The custom began in the 1940s.
+
+TITLE: Film Noir
+CATEGORY: Movies
+DIFFICULTY: Medium
+HOOK: A shadowy style of crime film full of moral doubt.
+BRIEF: Associated with Hollywood in the 1940s and 1950s, it features hard contrasts, night streets and troubled heroes. French critics popularised the name, meaning "black film". Double Indemnity is a classic example.
+
+TITLE: Motion Capture
+CATEGORY: Movies
+DIFFICULTY: Easy
+HOOK: Turning an actor's movements into a digital character.
+BRIEF: Cameras or sensors record body and facial motion, often using suits covered in markers. Artists then apply the data to a computer model. Andy Serkis became famous for this work as Gollum.
+
+TITLE: The Kuleshov Effect
+CATEGORY: Movies
+DIFFICULTY: Hard
+HOOK: The way editing changes what viewers think a face is expressing.
+BRIEF: Soviet filmmaker Lev Kuleshov cut the same actor's neutral face against different images. Audiences reportedly saw hunger, grief or desire depending on what came next. The experiment shows how meaning arises between shots.
+
+TITLE: Bullet Time
+CATEGORY: Movies
+DIFFICULTY: Medium
+HOOK: An effect where action nearly freezes while the viewpoint circles it.
+BRIEF: A ring of cameras fires in a carefully timed sequence, and the images are combined with digital work. The Matrix made it a pop culture sensation in 1999. Video games soon borrowed the idea.
+
+TITLE: Reverse Swing
+CATEGORY: Sports (Cricket)
+DIFFICULTY: Hard
+HOOK: Fast bowling where an old ball swings the opposite way to expectation.
+BRIEF: It usually appears when one side of the ball is rough and worn while the other is kept in better condition. High bowling speed helps. Pakistan's Wasim Akram and Waqar Younis became masters of it.
+
+TITLE: Yorker
+CATEGORY: Sports (Cricket)
+DIFFICULTY: Easy
+HOOK: A delivery aimed right at the batter's feet.
+BRIEF: The ball pitches near the popping crease, making it hard to get the bat under it. Bowlers use it to take wickets and limit runs late in an innings. Lasith Malinga was famous for his accuracy.
+
+TITLE: Tiki-Taka
+CATEGORY: Sports (Football)
+DIFFICULTY: Medium
+HOOK: A style built on short passes and constant movement.
+BRIEF: Teams keep possession to tire opponents and open gaps. It is closely linked with Barcelona under Pep Guardiola. Spain used a similar approach to win the 2010 World Cup.
+
+TITLE: The Bosman Ruling
+CATEGORY: Sports (Football)
+DIFFICULTY: Hard
+HOOK: A court case that changed football transfers.
+BRIEF: Belgian player Jean-Marc Bosman challenged the rules that restricted his move to another club. In 1995, the European Court of Justice ruled in his favour. Players in the EU could then move freely when contracts ended.
+
+TITLE: Sepak Takraw
+CATEGORY: Sports
+DIFFICULTY: Medium
+HOOK: A net game like volleyball played mainly with the feet.
+BRIEF: Popular in Southeast Asia, it uses a woven or synthetic ball. Players may use feet, knees, chest and head, but not hands or arms. Spectacular overhead bicycle kicks are a highlight.
+
+TITLE: Beatboxing
+CATEGORY: Music
+DIFFICULTY: Easy
+HOOK: Making drum beats and sound effects using only the mouth.
+BRIEF: Performers use lips, tongue, throat and breath to imitate kicks, snares and scratches. It grew alongside hip-hop culture. Some artists can suggest a beat and a melody at the same time.
+
+TITLE: Didgeridoo
+CATEGORY: Music
+DIFFICULTY: Easy
+HOOK: A long wind instrument from Aboriginal Australia.
+BRIEF: It originated in northern Australia and is traditionally made from a tree trunk hollowed by termites. Players vibrate their lips to produce a deep drone. Circular breathing keeps the sound going without pauses.
+
+TITLE: Gamelan
+CATEGORY: Music
+DIFFICULTY: Hard
+HOOK: An Indonesian orchestra dominated by shimmering metal percussion.
+BRIEF: Found especially in Java and Bali, it includes gongs and metallophones played as an ensemble. Paired instruments are often tuned slightly apart to create a pulsing sound. Composer Claude Debussy was fascinated by it.
+
+TITLE: Braille
+CATEGORY: Language
+DIFFICULTY: Easy
+HOOK: A system of raised dots that lets people read by touch.
+BRIEF: Louis Braille developed it in France while still a teenager. Each cell holds up to six dots in different patterns. It can represent letters, numbers, music and mathematics.
+
+TITLE: Linear B
+CATEGORY: Language
+DIFFICULTY: Hard
+HOOK: An ancient script that turned out to record early Greek.
+BRIEF: Clay tablets carrying it were found on Crete and mainland Greece. Architect Michael Ventris deciphered it in 1952, building on work by Alice Kober and others. Most tablets are administrative records.
+
+TITLE: Umami
+CATEGORY: Food
+DIFFICULTY: Easy
+HOOK: The savoury fifth basic taste.
+BRIEF: Japanese chemist Kikunae Ikeda identified it in 1908 while studying kombu broth. It is linked to glutamate. Tomatoes, aged cheese, mushrooms and soy sauce are rich sources.
+
+TITLE: Scoville Scale
+CATEGORY: Food
+DIFFICULTY: Medium
+HOOK: A measure of how hot a chilli pepper is.
+BRIEF: Pharmacist Wilbur Scoville devised it in 1912. His original test diluted pepper extract until tasters could no longer detect heat. Laboratories now usually measure capsaicin compounds with instruments.
+
+TITLE: GPS
+CATEGORY: Technology
+DIFFICULTY: Easy
+HOOK: A satellite system that tells receivers where they are.
+BRIEF: A receiver times signals from at least four satellites to work out position. Their atomic clocks need corrections for effects predicted by relativity. The system was developed by the United States military.
+
+TITLE: Voyager Golden Record
+CATEGORY: Technology
+DIFFICULTY: Medium
+HOOK: A message to possible aliens travelling through space.
+BRIEF: Identical records were launched aboard Voyager 1 and 2 in 1977. They carry sounds, music, greetings and encoded images of life on Earth. A committee led by Carl Sagan chose the contents.
+
+TITLE: Coral Bleaching
+CATEGORY: Environment
+DIFFICULTY: Easy
+HOOK: The reason colourful reefs can suddenly turn white.
+BRIEF: Corals rely on algae living in their tissues for much of their food. Heat stress makes them expel the algae, exposing the pale skeleton. Corals can recover if conditions improve quickly enough.
+
+TITLE: Keystone Species
+CATEGORY: Environment
+DIFFICULTY: Medium
+HOOK: A creature with an outsized effect on its ecosystem.
+BRIEF: Ecologist Robert Paine developed the idea after removing sea stars from a rocky shore. Mussels then took over and many species disappeared. Sea otters are another example, protecting kelp by eating urchins.
+
+TITLE: Kraken
+CATEGORY: Mythology & Folklore
+DIFFICULTY: Easy
+HOOK: A giant sea monster from Scandinavian lore.
+BRIEF: Sailors described a creature so large it could be mistaken for an island. Later images show huge tentacles dragging ships under. Sightings of giant squid may have fed the legend.
+
+TITLE: Yggdrasil
+CATEGORY: Mythology & Folklore
+DIFFICULTY: Medium
+HOOK: The immense tree at the centre of the Norse cosmos.
+BRIEF: This ash tree connects the nine worlds. An eagle sits in its branches, a serpent gnaws its roots and a squirrel carries insults between them. Odin hung on the tree to gain knowledge of runes.
+
+TITLE: Mandela Effect
+CATEGORY: Psychology
+DIFFICULTY: Easy
+HOOK: When many people share the same false memory.
+BRIEF: Paranormal researcher Fiona Broome popularised the name after finding others who wrongly recalled Nelson Mandela dying in prison. Another example is picturing the Monopoly man with a monocle. Memory reconstruction and suggestion offer likely explanations.
