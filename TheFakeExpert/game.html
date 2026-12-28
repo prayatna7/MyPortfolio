@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fake Expert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a14;
+      --bg-card: #101628;
+      --bg-elevated: #17203a;
+      --border: #263254;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #f43f5e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100dvh; overflow-x: hidden;
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.14), transparent 38%);
+    }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; margin: 0; }
+    button, input, select { font-family: inherit; }
+
+    /* Header */
+    .tfe-header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding: 0.85rem 1.25rem;
+      background: rgba(7, 10, 20, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tfe-brand { display: flex; align-items: center; gap: 0.65rem; }
+    .tfe-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 700; font-size: 1.1rem;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
+    }
+    .tfe-brand h1 { font-size: 1.15rem; letter-spacing: -0.02em; }
+    .tfe-brand small { display: block; color: var(--muted); font-size: 0.72rem; }
+    .tfe-header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Buttons */
+    .tfe-btn {
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text);
+      padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .tfe-btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .tfe-btn:active { transform: translateY(0); }
+    .tfe-btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6d28d9); border-color: transparent; color: #fff;
+    }
+    .tfe-btn-primary:hover { filter: brightness(1.1); border-color: transparent; }
+    .tfe-btn-cyan {
+      background: linear-gradient(135deg, #0891b2, var(--accent-2)); border-color: transparent; color: #042f2e;
+    }
+    .tfe-btn-danger { background: #7f1d1d; border-color: #991b1b; color: #fecaca; }
+    .tfe-btn-sm { padding: 0.4rem 0.75rem; font-size: 0.78rem; }
+    .tfe-badge {
+      background: var(--green); color: #052e16; border-radius: 999px;
+      padding: 0.08rem 0.45rem; font-size: 0.72rem; font-weight: 700;
+    }
+
+    /* Layout */
+    .tfe-container { max-width: 1120px; margin: 0 auto; padding: 1.25rem; }
+    .tfe-grid-main { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 900px) {
+      .tfe-grid-main.has-bots { grid-template-columns: 1fr 330px; align-items: start; }
+    }
+    .tfe-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Notices */
+    .tfe-notice {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      padding: 0.85rem 1rem; border-radius: 12px; font-size: 0.88rem; line-height: 1.45;
+      margin-bottom: 1rem; border: 1px solid rgba(6, 182, 212, 0.35);
+      background: rgba(6, 182, 212, 0.09); color: #cffafe;
+    }
+    .tfe-notice.bots {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.09); color: #fef3c7;
+    }
+
+    /* Form Controls */
+    .tfe-row { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin-bottom: 1rem; }
+    @media (min-width: 640px) {
+      .tfe-row-2 { grid-template-columns: 1fr 1fr; }
+      .tfe-row-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .tfe-label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tfe-input, .tfe-select {
+      width: 100%; background: var(--bg-elevated); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.65rem 0.8rem; font-size: 0.92rem;
+    }
+    .tfe-input:focus, .tfe-select:focus { outline: none; border-color: var(--accent-2); }
+
+    /* Player Chips */
+    .tfe-players-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.65rem; margin: 0.75rem 0 1rem;
+    }
+    .tfe-player-item {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.6rem 0.75rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .tfe-player-item strong { font-size: 0.88rem; display: block; }
+    .tfe-player-item span { font-size: 0.72rem; color: var(--muted); }
+    .tfe-pill {
+      display: inline-flex; align-items: center; padding: 0.15rem 0.55rem;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(124, 58, 237, 0.22); color: #ddd6fe;
+    }
+    .tfe-pill.green { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; }
+    .tfe-pill.gold { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .tfe-pill.red { background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .tfe-pill.cyan { background: rgba(6, 182, 212, 0.2); color: #a5f3fc; }
+
+    /* Topic Hook Banner */
+    .tfe-topic-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(124, 58, 237, 0.45);
+      border-radius: var(--radius); padding: 1.15rem; margin-bottom: 1.1rem;
+    }
+    .tfe-topic-banner h2 { font-size: 1.5rem; margin: 0.25rem 0 0.35rem; }
+    .tfe-topic-banner p { margin: 0; color: #e2e8f0; line-height: 1.5; font-size: 0.96rem; }
+
+    /* Phase Header & Timer */
+    .tfe-phase-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .tfe-timer {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700;
+      color: var(--accent-2); background: var(--bg-elevated);
+      border: 1px solid var(--border); padding: 0.25rem 0.85rem; border-radius: 12px;
+      min-width: 90px; text-align: center;
+    }
+    .tfe-timer.urgent { color: var(--red); border-color: var(--red); }
+
+    /* 3D Flip Card */
+    .tfe-flip-wrap { perspective: 1200px; max-width: 540px; margin: 1rem auto; }
+    .tfe-flip-card {
+      position: relative; width: 100%; min-height: 270px;
+      transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .tfe-flip-card.flipped { transform: rotateY(180deg); }
+    .tfe-flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 18px; padding: 1.5rem; border: 2px solid var(--border);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      background: linear-gradient(160deg, #161f38, #0f1629);
+    }
+    .tfe-flip-back { transform: rotateY(180deg); align-items: stretch; text-align: left; justify-content: flex-start; gap: 0.6rem; }
+    .tfe-flip-back.role-real { border-color: var(--green); }
+    .tfe-flip-back.role-fake { border-color: var(--red); }
+    .tfe-flip-back.role-defender { border-color: var(--gold); }
+    .tfe-flip-back.role-inv { border-color: var(--accent-2); }
+    .tfe-brief-box {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px; padding: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: #ecfdf5;
+    }
+
+    /* Spotlight */
+    .tfe-spotlight {
+      border: 2px solid var(--accent-2); border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(6, 182, 212, 0.16), var(--bg-elevated));
+      padding: 1.5rem; text-align: center; margin-bottom: 1rem;
+    }
+    .tfe-bot-speech {
+      margin-top: 1rem; text-align: left; background: var(--bg-card);
+      border: 1px solid var(--gold); border-radius: 12px; padding: 0.9rem 1rem;
+      font-size: 0.95rem; line-height: 1.55; color: #fef9c3;
+    }
+
+    /* Reactions & Voting */
+    .tfe-reactions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .tfe-vote-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin: 1rem 0; }
+    @media (min-width: 600px) { .tfe-vote-grid { grid-template-columns: 1fr 1fr; } }
+    .tfe-vote-card {
+      background: var(--bg-elevated); border: 2px solid var(--border);
+      border-radius: 14px; padding: 1.15rem; text-align: center; cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .tfe-vote-card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .tfe-vote-card.selected { border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
+
+    /* Bot Feed */
+    .tfe-feed {
+      display: flex; flex-direction: column; gap: 0.6rem;
+      max-height: 440px; overflow-y: auto; padding-right: 0.25rem;
+    }
+    .tfe-msg {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.65rem 0.8rem; font-size: 0.85rem; line-height: 1.4;
+    }
+    .tfe-msg strong { color: var(--accent-2); display: block; font-size: 0.78rem; margin-bottom: 0.18rem; }
+
+    /* Scoreboard */
+    .tfe-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    .tfe-table th, .tfe-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .tfe-table th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+
+    /* Modals */
+    .tfe-modal {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(6px);
+      display: grid; place-items: center; padding: 1rem;
+    }
+    .tfe-modal[hidden] { display: none; }
+    .tfe-modal-card {
+      width: min(100%, 490px); max-height: 90dvh; overflow-y: auto;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.25rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .tfe-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .tfe-icon-btn { background: transparent; border: 0; color: var(--muted); font-size: 1.25rem; cursor: pointer; }
+    .tfe-roster { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.35rem; }
+    .tfe-roster li {
+      background: var(--bg-elevated); border-radius: 8px; padding: 0.45rem 0.7rem;
+      display: flex; justify-content: space-between; font-size: 0.88rem;
+    }
+    .tfe-invite-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; margin: 0.65rem 0; }
+    .tfe-muted { color: var(--muted); font-size: 0.84rem; }
+    .tfe-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1rem; }
+    .tfe-toast {
+      position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+      background: var(--bg-elevated); border: 1px solid var(--accent-2);
+      color: var(--text); padding: 0.6rem 1rem; border-radius: 999px;
+      font-size: 0.85rem; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+    .tfe-toast[hidden] { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="tfe-header">
+    <div class="tfe-brand">
+      <div class="tfe-logo">?</div>
+      <div>
+        <h1>The Fake Expert</h1>
+        <small>Voice-Chat Social Deduction Companion</small>
+      </div>
+    </div>
+    <div class="tfe-header-actions">
+      <button id="tfe-open-friends" class="tfe-btn tfe-btn-primary" type="button">
+        Connect Friends <span id="tfe-online-badge" class="tfe-badge" hidden>0</span>
+      </button>
+      <button id="tfe-open-topics" class="tfe-btn" type="button">Load Topics File</button>
+      <button id="tfe-open-settings" class="tfe-btn" type="button">Settings</button>
+    </div>
+  </header>
+
+  <!-- Main Game Stage -->
+  <main class="tfe-container">
+    <div id="tfe-main-grid" class="tfe-grid-main">
+      <section id="tfe-stage" class="tfe-card"></section>
+
+      <!-- Bot Text Feed (Shown ONLY when bots are in the game) -->
+      <aside id="tfe-bot-panel" class="tfe-card" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3>Bot Text Feed</h3>
+          <span class="tfe-pill gold">Text Only</span>
+        </div>
+        <p class="tfe-muted" style="margin:0 0 0.75rem;">
+          Bots do <strong>not</strong> send voice messages—they explain and try to convince voters via text here.
+        </p>
+        <div id="tfe-bot-feed" class="tfe-feed"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Standalone Connect Friends Modal (Off the main game page) -->
+  <div id="tfe-friends-modal" class="tfe-modal" hidden aria-modal="true" role="dialog">
+    <div class="tfe-modal-card">
+      <div class="tfe-modal-head">
+        <h2>Connect Friends</h2>
+        <button id="tfe-close-friends" class="tfe-icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="tfe-muted" style="margin:0 0 0.85rem;">
+        No player sign-in required. Powered by private Supabase Realtime rooms. All human discussion happens <strong>outside the game</strong> on <strong>Discord, a phone call, or in person</strong>.
+      </p>
+
+      <label class="tfe-label" for="tfe-player-name">Your Display Name</label>
+      <input id="tfe-player-name" class="tfe-input" type="text" maxlength="20" placeholder="e.g., Anush" />
+
+      <div class="tfe-row tfe-row-2" style="margin-top:0.85rem;margin-bottom:0;">
+        <button id="tfe-create-room" class="tfe-btn tfe-btn-primary" style="justify-content:center;" type="button">Create Private Room</button>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:0.45rem;">
+          <input id="tfe-join-code" class="tfe-input" type="text" maxlength="6" placeholder="CODE" />
+          <button id="tfe-join-room" class="tfe-btn tfe-btn-cyan" type="button">Join</button>
+        </div>
+      </div>
+
+      <div id="tfe-room-active" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;">
+          <span>Room: <strong id="tfe-active-code">------</strong></span>
+          <span id="tfe-conn-status" class="tfe-pill green">Connecting…</span>
+        </div>
+        <div class="tfe-invite-row">
+          <input id="tfe-invite-link" class="tfe-input" type="text" readonly />
+          <button id="tfe-copy-invite" class="tfe-btn" type="button">Copy Link</button>
+        </div>
+        <div class="tfe-label" style="margin-top:0.6rem;">Connected Players (<span id="tfe-roster-count">0</span>/8)</div>
+        <ul id="tfe-roster" class="tfe-roster"></ul>
+        <button id="tfe-leave-room" class="tfe-btn tfe-btn-danger" style="width:100%;justify-content:center;margin-top:0.85rem;" type="button">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blind Load Topics File Modal (Zero Spoilers) -->
+  <div id="tfe-topics-modal" class="tfe-modal" hidden aria-modal="true" role="dialog">
+    <div class="tfe-modal-card">
+      <div class="tfe-modal-head">
+        <h2>Load Topics File (Blind)</h2>
+        <button id="tfe-close-topics" class="tfe-icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="tfe-muted" style="margin:0 0 0.85rem;">
+        To keep the game genuinely spoiler-free, individual topics cannot be viewed inside the app. Upload a <code>topics.txt</code> or <code>topics.json</code> file—or keep <code>topics.txt</code> beside <code>index.html</code> for automatic loading.
+      </p>
+      <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:0.85rem;margin-bottom:0.85rem;font-size:0.9rem;">
+        <div>Total loaded topics: <strong id="tfe-topic-total">0</strong></div>
+        <div>Unplayed topics left: <strong id="tfe-topic-left">0</strong></div>
+        <div class="tfe-muted" id="tfe-topic-source" style="margin-top:0.25rem;">Source: Built-in starter pool</div>
+      </div>
+      <input id="tfe-file-input" type="file" accept=".txt,.json" class="tfe-input" />
+      <div class="tfe-actions">
+        <button id="tfe-reset-history" class="tfe-btn" type="button">Reset Played History</button>
+        <button id="tfe-reload-file" class="tfe-btn tfe-btn-primary" type="button">Auto-Fetch ./topics.txt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="tfe-settings-modal" class="tfe-modal" hidden aria-modal="true" role="dialog">
+    <div class="tfe-modal-card">
+      <div class="tfe-modal-head">
+        <h2>Settings</h2>
+        <button id="tfe-close-settings" class="tfe-icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="tfe-row tfe-row-2">
+        <div>
+          <label class="tfe-label" for="tfe-bot-diff">Bot Difficulty</label>
+          <select id="tfe-bot-diff" class="tfe-select">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div>
+          <label class="tfe-label" for="tfe-sound-toggle">Sound Effects</label>
+          <select id="tfe-sound-toggle" class="tfe-select">
+            <option value="on" selected>Enabled</option>
+            <option value="off">Muted</option>
+          </select>
+        </div>
+      </div>
+      <label class="tfe-label" for="tfe-ai-endpoint">Optional OpenAI-Compatible Endpoint</label>
+      <input id="tfe-ai-endpoint" class="tfe-input" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+      <label class="tfe-label" for="tfe-ai-key" style="margin-top:0.65rem;">Optional API Key (saved locally only)</label>
+      <input id="tfe-ai-key" class="tfe-input" type="password" placeholder="sk-..." />
+      <div class="tfe-actions">
+        <button id="tfe-save-settings" class="tfe-btn tfe-btn-primary" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tfe-toast" class="tfe-toast" hidden></div>
+
+  <!-- 1. Supabase JS v2.45.4 from jsDelivr -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <!-- 2. Existing parent config (defines SUPABASE_URL, SUPABASE_KEY, db) -->
+  <script src="../sports-config.js"></script>
+
+  <!-- 3. Realtime Multiplayer Module (No sign-in, prefix: "[thefakeexpert]-") -->
+  <script>
+    (function () {
+      const CHANNEL_PREFIX = "[thefakeexpert]-";
+      const gid = (id) => document.getElementById(id);
+
+      let channel = null;
+      let roomCode = "";
+      let isHost = false;
+      const localPeerId = sessionStorage.getItem("tfe_peer_id") || ("p-" + Math.random().toString(36).slice(2, 9));
+      sessionStorage.setItem("tfe_peer_id", localPeerId);
+
+      function makeCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      }
+
+      function buildInviteUrl(code) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("room", code);
+        return u.toString();
+      }
+
+      function setModalOpen(open) {
+        gid("tfe-friends-modal").hidden = !open;
+      }
+
+      function renderRoster() {
+        if (!channel) return;
+        const list = Object.values(channel.presenceState()).flat().slice(0, 8);
+        gid("tfe-roster-count").textContent = String(list.length);
+        const badge = gid("tfe-online-badge");
+        badge.textContent = String(list.length);
+        badge.hidden = list.length === 0;
+
+        const ul = gid("tfe-roster");
+        ul.innerHTML = "";
+        list.forEach((p) => {
+          const li = document.createElement("li");
+          const nm = document.createElement("span");
+          nm.textContent = p.name || "Player";
+          const roleTag = document.createElement("span");
+          roleTag.textContent = p.isHost ? "Host" : "Player";
+          roleTag.style.color = p.isHost ? "#c4b5fd" : "#94a3b8";
+          li.append(nm, roleTag);
+          ul.appendChild(li);
+        });
+
+        window.dispatchEvent(new CustomEvent("tfe:roster", { detail: list }));
+      }
+
+      async function joinRoom(rawCode, hostFlag) {
+        if (typeof db === "undefined" || !db || !db.channel) {
+          alert("Supabase client (db) not found. Make sure ../sports-config.js is loaded on GitHub Pages.");
+          return;
+        }
+        const clean = String(rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (clean.length < 4) return;
+
+        await leaveRoom();
+        roomCode = clean;
+        isHost = Boolean(hostFlag);
+        const myName = (gid("tfe-player-name").value || "Player").trim().slice(0, 20);
+
+        gid("tfe-room-active").hidden = false;
+        gid("tfe-active-code").textContent = roomCode;
+        gid("tfe-invite-link").value = buildInviteUrl(roomCode);
+        gid("tfe-conn-status").textContent = "Connecting…";
+
+        channel = db.channel(CHANNEL_PREFIX + roomCode, {
+          config: {
+            broadcast: { self: false },
+            presence: { key: localPeerId },
+          },
+        });
+
+        channel
+          .on("presence", { event: "sync" }, renderRoster)
+          .on("broadcast", { event: "game_state" }, ({ payload }) => {
+            window.dispatchEvent(new CustomEvent("tfe:game_state", { detail: payload }));
+          })
+          .on("broadcast", { event: "vote" }, ({ payload }) => {
+            window.dispatchEvent(new CustomEvent("tfe:vote", { detail: payload }));
+          })
+          .on("broadcast", { event: "reaction" }, ({ payload }) => {
+            window.dispatchEvent(new CustomEvent("tfe:reaction", { detail: payload }));
+          });
+
+        channel.subscribe(async (status) => {
+          if (status === "SUBSCRIBED") {
+            gid("tfe-conn-status").textContent = "Live";
+            await channel.track({
+              id: localPeerId,
+              name: myName,
+              isHost,
+              joinedAt: Date.now(),
+            });
+          }
+        });
+      }
+
+      async function leaveRoom() {
+        if (channel) {
+          try { await channel.unsubscribe(); } catch (_) {}
+          channel = null;
+        }
+        roomCode = "";
+        isHost = false;
+        gid("tfe-room-active").hidden = true;
+        gid("tfe-online-badge").hidden = true;
+      }
+
+      window.FakeExpertNet = {
+        get roomCode() { return roomCode; },
+        get isHost() { return isHost; },
+        get peerId() { return localPeerId; },
+        broadcast(event, payload) {
+          if (!channel) return;
+          channel.send({ type: "broadcast", event, payload });
+        },
+        openModal: () => setModalOpen(true),
+        closeModal: () => setModalOpen(false),
+        leave: leaveRoom,
+      };
+
+      gid("tfe-open-friends").addEventListener("click", () => setModalOpen(true));
+      gid("tfe-close-friends").addEventListener("click", () => setModalOpen(false));
+      gid("tfe-create-room").addEventListener("click", () => joinRoom(makeCode(), true));
+      gid("tfe-join-room").addEventListener("click", () => joinRoom(gid("tfe-join-code").value, false));
+      gid("tfe-leave-room").addEventListener("click", leaveRoom);
+      gid("tfe-copy-invite").addEventListener("click", async () => {
+        const val = gid("tfe-invite-link").value;
+        try { await navigator.clipboard.writeText(val); } catch (_) { gid("tfe-invite-link").select(); }
+        gid("tfe-copy-invite").textContent = "Copied!";
+        setTimeout(() => { gid("tfe-copy-invite").textContent = "Copy Link"; }, 1400);
+      });
+
+      const urlRoom = new URLSearchParams(window.location.search).get("room");
+      if (urlRoom) {
+        gid("tfe-join-code").value = urlRoom.toUpperCase().slice(0, 6);
+        setModalOpen(true);
+      }
+    })();
+  </script>
+
+  <!-- 4. Core Game Engine -->
+  <script>
+    (function () {
+      const gid = (id) => document.getElementById(id);
+
+      const FALLBACK_TOPICS = [
+        {
+          id: "t01", title: "Venomics", category: "Science", difficulty: "Medium",
+          hook: "The study of the exact molecular cocktails inside venoms from spiders and other venomous animals.",
+          expertBrief: "Scientists extract tiny droplets of venom using mild electrical pulses, then separate individual peptides using chromatography and mass spectrometry. Spider venoms can contain hundreds of unique neurotoxins that target specific nerve ion channels. Researchers repurpose these molecules to design non-opioid painkillers and targeted, eco-friendly pesticides."
+        },
+        {
+          id: "t02", title: "Kintsugi", category: "Art", difficulty: "Easy",
+          hook: "The centuries-old Japanese art of repairing broken pottery with lacquer mixed with powdered gold.",
+          expertBrief: "Rooted in the philosophy of wabi-sabi, kintsugi treats breakage and repair as part of an object's history rather than something to disguise. Artisans glue shards together with urushi lacquer harvested from tree sap, then dust the seams with gold, silver, or platinum powder. It gained popularity in late 15th-century Japan after a shogun received an ugly metal-stapled repair on a prized tea bowl."
+        },
+        {
+          id: "t03", title: "The Great Emu War", category: "History", difficulty: "Easy",
+          hook: "A 1932 Australian military operation deployed against tens of thousands of flightless birds.",
+          expertBrief: "After World War I, struggling veterans farming Western Australia faced roughly 20,000 emus trampling fences and eating wheat crops. The military sent Major G.P.W. Meredith with two Lewis machine guns and 10,000 rounds of ammunition. The birds proved surprisingly fast, scattered into small guerrilla groups, and jammed the guns—forcing the army to withdraw."
+        },
+        {
+          id: "t04", title: "Shepard Tone", category: "Music", difficulty: "Medium",
+          hook: "An auditory illusion of a musical tone that seems to rise endlessly without ever getting higher.",
+          expertBrief: "Created by cognitive scientist Roger Shepard in 1964, it layers several sine waves separated by exact octaves. As the pitch glides upward, the highest octave quietly fades out while a new low octave fades in at the bottom. Filmmakers like Christopher Nolan use Shepard tones heavily in scores such as Dunkirk and The Dark Knight to build relentless tension."
+        },
+        {
+          id: "t05", title: "Point Nemo", category: "Geography", difficulty: "Easy",
+          hook: "The spot in the ocean farther from any landmass than anywhere else on Earth.",
+          expertBrief: "Located in the South Pacific Ocean, Point Nemo is about 2,688 kilometers from the nearest speck of land—Ducie Island, Motu Nui, and Maher Island. Because it is so remote, astronauts aboard the International Space Station are often closer to it than any human on Earth. Space agencies use it as a 'spacecraft cemetery' to crash retired satellites safely."
+        },
+        {
+          id: "t06", title: "Desire Path", category: "Architecture", difficulty: "Easy",
+          hook: "An unplanned dirt trail worn into the ground by pedestrians ignoring official paved walkways.",
+          expertBrief: "Also called a 'desire line,' these shortcuts reveal the most direct route humans and animals naturally prefer. Urban planners and university architects sometimes leave new lawns unpaved for a season just to see where students walk before pouring permanent concrete. A famous example in Central Park led planners to pave over the informal shortcuts."
+        },
+        {
+          id: "t07", title: "Tsundoku", category: "Culture", difficulty: "Easy",
+          hook: "The habit of buying books and letting them pile up at home without ever reading them.",
+          expertBrief: "Originating in late 19th-century Japan during the Meiji era, the word combines 'tsunde-oku' (piling things up to leave for later) and 'dokusho' (reading books). Unlike hoarding, tsundoku usually reflects curiosity and optimism about future reading time. Scholars often link it to Umberto Eco's idea of an 'antilibrary.'"
+        },
+        {
+          id: "t08", title: "Petrichor", category: "Weird Facts", difficulty: "Easy",
+          hook: "The earthy, pleasant scent produced when rain falls onto dry soil after a long drought.",
+          expertBrief: "Coined by two Australian researchers in 1964 from Greek words meaning 'stone' and the fluid flowing in the veins of the gods. During dry spells, plants secrete oils that seep into dirt and rocks, while soil bacteria produce geosmin. When a raindrop lands, tiny air bubbles trap those scents and burst upward like microscopic aerosols."
+        }
+      ];
+
+      const PERSONALITIES = [
+        "The Skeptic",
+        "The Overconfident Bro",
+        "The Chaotic Joker",
+        "The Analyst",
+        "The Gullible Optimist"
+      ];
+
+      const LS_TOPICS = "tfe_topics_pool_v1";
+      const LS_PLAYED = "tfe_topics_played_v1";
+      const LS_SETTINGS = "tfe_settings_v1";
+
+      let state = {
+        phase: "lobby", // lobby | reveal | spotlight | discussion | voting | results | final
+        round: 1,
+        maxRounds: 5,
+        defenderChoiceForLarge: 1, // used only when 7 or 8 players
+        players: [
+          { id: "h1", name: "Host (You)", isBot: false, score: 0, personality: "" },
+          { id: "b1", name: "Rohan (Bot)", isBot: true, score: 0, personality: "The Skeptic" },
+          { id: "b2", name: "Maya (Bot)", isBot: true, score: 0, personality: "The Analyst" },
+          { id: "b3", name: "Kiran (Bot)", isBot: true, score: 0, personality: "The Chaotic Joker" }
+        ],
+        topics: [...FALLBACK_TOPICS],
+        topicSource: "Built-in starter pool",
+        playedIds: JSON.parse(localStorage.getItem(LS_PLAYED) || "[]"),
+        currentTopic: null,
+        roles: {}, // playerId -> "Real Expert" | "Fake Expert" | "Defender" | "Investigator"
+        speakers: [], // [firstId, secondId]
+        speakerIndex: 0,
+        revealIndex: 0,
+        cardFlipped: false,
+        timerSec: 0,
+        timerPaused: false,
+        votes: {}, // voterId -> speakerId
+        botMessages: [],
+        botMemory: {}, // playerId -> { credibility, grudges: [] }
+        settings: JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"difficulty":"Medium","sound":"on","endpoint":"","apiKey":""}'),
+        lastRoundReport: null
+      };
+
+      let timerInterval = null;
+      let audioCtx = null;
+
+      function toast(msg) {
+        const t = gid("tfe-toast");
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(t._tm);
+        t._tm = setTimeout(() => { t.hidden = true; }, 2400);
+      }
+
+      function beep(freq = 520, dur = 0.08) {
+        if (state.settings.sound !== "on") return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.06;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function hasBots() {
+        return state.players.some((p) => p.isBot);
+      }
+
+      // STRICT DEFENDER RULE:
+      // 4 players -> 0 Defenders (1 Real, 1 Fake, 2 Investigators)
+      // 5-6 players -> 1 Defender
+      // 7-8 players -> Host chooses 1 or 2 Defenders
+      function getDefenderCount(totalPlayers) {
+        if (totalPlayers <= 4) return 0;
+        if (totalPlayers <= 6) return 1;
+        return Number(state.defenderChoiceForLarge) === 2 ? 2 : 1;
+      }
+
+      function parseTopicsText(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return [];
+        if (trimmed.startsWith("[")) {
+          const parsed = JSON.parse(trimmed);
+          return parsed.filter((t) => t && t.title && t.hook && t.expertBrief).map((t, i) => ({
+            id: t.id || ("imp-" + (i + 1)),
+            title: String(t.title).trim(),
+            category: String(t.category || "General").trim(),
+            difficulty: String(t.difficulty || "Medium").trim(),
+            hook: String(t.hook).trim(),
+            expertBrief: String(t.expertBrief).trim()
+          }));
+        }
+        const blocks = trimmed.split(/\n-{3,}\n/).map((b) => b.trim()).filter(Boolean);
+        return blocks.map((block, i) => {
+          const get = (key) => {
+            const m = block.match(new RegExp("^" + key + "\\s*:\\s*(.+)$", "im"));
+            return m ? m[1].trim() : "";
+          };
+          return {
+            id: get("ID") || ("txt-" + (i + 1)),
+            title: get("TITLE"),
+            category: get("CATEGORY") || "General",
+            difficulty: get("DIFFICULTY") || "Medium",
+            hook: get("HOOK"),
+            expertBrief: get("BRIEF")
+          };
+        }).filter((t) => t.title && t.hook && t.expertBrief);
+      }
+
+      function updateTopicCounts() {
+        gid("tfe-topic-total").textContent = String(state.topics.length);
+        const left = state.topics.filter((t) => !state.playedIds.includes(t.id)).length;
+        gid("tfe-topic-left").textContent = String(left);
+        gid("tfe-topic-source").textContent = "Source: " + state.topicSource;
+      }
+
+      async function autoFetchTopics() {
+        for (const path of ["./topics.txt", "./topics.json"]) {
+          try {
+            const res = await fetch(path, { cache: "no-store" });
+            if (!res.ok) continue;
+            const txt = await res.text();
+            const parsed = parseTopicsText(txt);
+            if (parsed.length > 0) {
+              state.topics = parsed;
+              state.topicSource = path + " (auto-loaded)";
+              localStorage.setItem(LS_TOPICS, JSON.stringify(parsed));
+              updateTopicCounts();
+              toast("Loaded " + parsed.length + " topics from " + path);
+              return true;
+            }
+          } catch (_) {}
+        }
+        const cached = localStorage.getItem(LS_TOPICS);
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              state.topics = parsed;
+              state.topicSource = "Saved browser cache";
+              updateTopicCounts();
+            }
+          } catch (_) {}
+        }
+        updateTopicCounts();
+        return false;
+      }
+
+      function pickNextTopic() {
+        let pool = state.topics.filter((t) => !state.playedIds.includes(t.id));
+        if (pool.length === 0) {
+          state.playedIds = [];
+          pool = [...state.topics];
+        }
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        state.playedIds.push(chosen.id);
+        localStorage.setItem(LS_PLAYED, JSON.stringify(state.playedIds));
+        updateTopicCounts();
+        return chosen;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function initMemory() {
+        state.players.forEach((p) => {
+          if (!state.botMemory[p.id]) {
+            state.botMemory[p.id] = { credibility: 55, grudges: [] };
+          }
+        });
+      }
+
+      function pushBotMsg(sender, text) {
+        state.botMessages.unshift({ sender, text, round: state.round });
+        state.botMessages = state.botMessages.slice(0, 30);
+        renderBotPanel();
+      }
+
+      function renderBotPanel() {
+        const show = hasBots();
+        gid("tfe-bot-panel").hidden = !show;
+        gid("tfe-main-grid").classList.toggle("has-bots", show);
+        if (!show) return;
+        const feed = gid("tfe-bot-feed");
+        feed.innerHTML = "";
+        if (state.botMessages.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "tfe-muted";
+          empty.textContent = "Bot text statements and reactions will appear here once the round starts.";
+          feed.appendChild(empty);
+          return;
+        }
+        state.botMessages.forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "tfe-msg";
+          const st = document.createElement("strong");
+          st.textContent = `${m.sender} · R${m.round}`;
+          const sp = document.createElement("span");
+          sp.textContent = m.text;
+          div.append(st, sp);
+          feed.appendChild(div);
+        });
+      }
+
+      function generateBotSpeech(player) {
+        const role = state.roles[player.id];
+        const topic = state.currentTopic;
+        if (role === "Real Expert") {
+          return `[Text Statement] ${topic.expertBrief}`;
+        }
+        const bluffs = [
+          `So basically, ${topic.title} is way more common than people think—it works by layering subtle structural patterns together so the effect stays invisible until you inspect it closely.`,
+          `Most textbooks get ${topic.title} backwards. The real secret goes back to 19th-century researchers who noticed it during a completely unrelated field experiment.`,
+          `Think of ${topic.title} like a feedback loop: once the core mechanism triggers, it stabilizes itself automatically and creates the exact phenomenon in the hook.`
+        ];
+        return `[Text Statement] ${bluffs[Math.floor(Math.random() * bluffs.length)]}`;
+      }
+
+      function startTimer(seconds, onDone) {
+        clearInterval(timerInterval);
+        state.timerSec = seconds;
+        state.timerPaused = false;
+        timerInterval = setInterval(() => {
+          if (state.timerPaused) return;
+          state.timerSec = Math.max(0, state.timerSec - 1);
+          const tEl = gid("tfe-timer-val");
+          if (tEl) {
+            const m = Math.floor(state.timerSec / 60);
+            const s = String(state.timerSec % 60).padStart(2, "0");
+            tEl.textContent = `${m}:${s}`;
+            tEl.classList.toggle("urgent", state.timerSec <= 15);
+          }
+          if (state.timerSec === 0) {
+            clearInterval(timerInterval);
+            if (onDone) onDone();
+          }
+        }, 1000);
+      }
+
+      function startMatch() {
+        if (state.players.length < 4 || state.players.length > 8) {
+          toast("Game requires 4 to 8 players.");
+          return;
+        }
+        state.round = 1;
+        state.players.forEach((p) => { p.score = 0; });
+        state.botMemory = {};
+        state.botMessages = [];
+        initMemory();
+        startRound();
+      }
+
+      function startRound() {
+        state.currentTopic = pickNextTopic();
+        state.votes = {};
+        state.revealIndex = 0;
+        state.cardFlipped = false;
+        state.speakerIndex = 0;
+        state.lastRoundReport = null;
+
+        const ids = shuffle(state.players.map((p) => p.id));
+        const realId = ids[0];
+        const fakeId = ids[1];
+        const defCount = getDefenderCount(ids.length);
+        const defIds = ids.slice(2, 2 + defCount);
+
+        state.roles = {};
+        ids.forEach((id) => {
+          if (id === realId) state.roles[id] = "Real Expert";
+          else if (id === fakeId) state.roles[id] = "Fake Expert";
+          else if (defIds.includes(id)) state.roles[id] = "Defender";
+          else state.roles[id] = "Investigator";
+        });
+
+        state.speakers = shuffle([realId, fakeId]);
+        state.phase = "reveal";
+        beep(600, 0.09);
+        broadcastState();
+        render();
+      }
+
+      function broadcastState() {
+        if (window.FakeExpertNet && window.FakeExpertNet.roomCode && window.FakeExpertNet.isHost) {
+          window.FakeExpertNet.broadcast("game_state", {
+            phase: state.phase,
+            round: state.round,
+            maxRounds: state.maxRounds,
+            currentTopic: state.currentTopic,
+            speakers: state.speakers,
+            speakerIndex: state.speakerIndex,
+            roles: state.roles,
+            players: state.players
+          });
+        }
+      }
+
+      function runBotDiscussionLines() {
+        const bots = state.players.filter((p) => p.isBot && !state.speakers.includes(p.id));
+        const [s1, s2] = state.speakers.map((id) => state.players.find((p) => p.id === id));
+        bots.forEach((bot) => {
+          const isDef = state.roles[bot.id] === "Defender";
+          const fakeSpeaker = state.players.find((p) => state.roles[p.id] === "Fake Expert");
+          const realSpeaker = state.players.find((p) => state.roles[p.id] === "Real Expert");
+          const memS1 = state.botMemory[s1.id];
+          let line = "";
+          if (isDef && fakeSpeaker) {
+            line = `Honestly, ${fakeSpeaker.name}'s explanation made way more practical sense to me. I'm backing them.`;
+          } else if (memS1 && memS1.grudges.includes(bot.id)) {
+            line = `I'm not falling for ${s1.name}'s act again—they already fooled me in an earlier round!`;
+          } else {
+            const pick = state.settings.difficulty === "Hard" ? realSpeaker : (Math.random() < 0.5 ? s1 : s2);
+            line = `${bot.personality}: ${pick.name} dropped specific details, while the other speaker sounded a bit improvised.`;
+          }
+          pushBotMsg(bot.name, line);
+        });
+      }
+
+      function castBotVotes() {
+        const [s1, s2] = state.speakers;
+        const realId = state.speakers.find((id) => state.roles[id] === "Real Expert");
+        const fakeId = state.speakers.find((id) => state.roles[id] === "Fake Expert");
+        state.players.forEach((p) => {
+          if (!p.isBot || state.speakers.includes(p.id) || state.votes[p.id]) return;
+          const role = state.roles[p.id];
+          if (role === "Defender") {
+            const acc = state.settings.difficulty === "Hard" ? 0.85 : 0.65;
+            state.votes[p.id] = Math.random() < acc ? fakeId : realId;
+          } else {
+            const acc = state.settings.difficulty === "Hard" ? 0.72 : (state.settings.difficulty === "Medium" ? 0.58 : 0.42);
+            state.votes[p.id] = Math.random() < acc ? realId : fakeId;
+          }
+        });
+      }
+
+      function finalizeRound() {
+        clearInterval(timerInterval);
+        castBotVotes();
+
+        const realId = state.speakers.find((id) => state.roles[id] === "Real Expert");
+        const fakeId = state.speakers.find((id) => state.roles[id] === "Fake Expert");
+        const voters = state.players.filter((p) => !state.speakers.includes(p.id));
+
+        let realVotes = 0;
+        let fakeVotes = 0;
+        voters.forEach((v) => {
+          if (state.votes[v.id] === realId) realVotes++;
+          if (state.votes[v.id] === fakeId) fakeVotes++;
+        });
+
+        const fakeWonMaj = fakeVotes > realVotes;
+        const realWonMaj = realVotes > fakeVotes;
+        const deltas = {};
+        const badges = {};
+
+        state.players.forEach((p) => {
+          const role = state.roles[p.id];
+          let pts = 0;
+          let badge = "";
+          if (role === "Fake Expert") {
+            pts = fakeVotes * 5 + (fakeWonMaj ? 2 : 0);
+            badge = fakeWonMaj ? "Master Bluffer" : (fakeVotes > 0 ? "Smooth Talker" : "Busted");
+          } else if (role === "Real Expert") {
+            pts = voters.filter((v) => state.roles[v.id] === "Investigator" && state.votes[v.id] === realId).length * 2 + (realWonMaj ? 1 : 0);
+            badge = realWonMaj ? "Trusted Authority" : "Doubted Expert";
+          } else if (role === "Investigator") {
+            const right = state.votes[p.id] === realId;
+            pts = right ? 3 : 0;
+            badge = right ? "Sharp Detective" : "Blind Follower";
+            if (!right && state.botMemory[fakeId]) {
+              state.botMemory[fakeId].grudges.push(p.id);
+            }
+          } else if (role === "Defender") {
+            const backedFake = state.votes[p.id] === fakeId;
+            const otherFooled = voters.some((v) => v.id !== p.id && state.votes[v.id] === fakeId);
+            if (backedFake && fakeWonMaj) pts = 4;
+            else if (backedFake && otherFooled) pts = 2;
+            badge = pts >= 4 ? "Double Agent" : (pts > 0 ? "Covert Ally" : "Exposed Cover");
+          }
+          p.score += pts;
+          deltas[p.id] = pts;
+          badges[p.id] = badge;
+        });
+
+        state.lastRoundReport = { realId, fakeId, realVotes, fakeVotes, deltas, badges };
+        state.phase = "results";
+        beep(740, 0.14);
+        broadcastState();
+        render();
+      }
+
+      function render() {
+        renderBotPanel();
+        const stage = gid("tfe-stage");
+        const defCount = getDefenderCount(state.players.length);
+
+        if (state.phase === "lobby") {
+          const modeNotice = hasBots()
+            ? `<div class="tfe-notice bots"><span><strong>Bot / Mixed Mode:</strong> Bots do <strong>not</strong> use voice messages. They describe the topic and try to convince voters purely via <strong>in-game text messages</strong>.</span></div>`
+            : `<div class="tfe-notice"><span><strong>Multiplayer Rule:</strong> All human discussion happens <strong>outside the game</strong> on <strong>Discord, a phone call, or in person</strong>. Use this screen only as your companion board.</span></div>`;
+
+          stage.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+              <h2>Lobby Setup</h2>
+              <span class="tfe-pill cyan">${state.players.length}/8 Players · ${defCount} Defender${defCount === 1 ? "" : "s"}</span>
+            </div>
+            ${modeNotice}
+
+            <div class="tfe-row tfe-row-3">
+              <div>
+                <label class="tfe-label" for="tfe-rounds-sel">Rounds</label>
+                <select id="tfe-rounds-sel" class="tfe-select">
+                  ${[3,4,5,6,7,8].map((r) => `<option value="${r}" ${state.maxRounds===r?"selected":""}>${r} Rounds</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="tfe-label">Defender Rule</label>
+                ${state.players.length >= 7
+                  ? `<select id="tfe-def-sel" class="tfe-select">
+                      <option value="1" ${defCount===1?"selected":""}>1 Defender</option>
+                      <option value="2" ${defCount===2?"selected":""}>2 Defenders</option>
+                    </select>`
+                  : `<div class="tfe-input" style="color:var(--muted);">${state.players.length <= 4 ? "0 Defenders (4 players)" : "1 Defender (5–6 players)"}</div>`
+                }
+              </div>
+              <div>
+                <label class="tfe-label">Topics Available</label>
+                <div class="tfe-input" style="color:var(--green);">${state.topics.filter((t) => !state.playedIds.includes(t.id)).length} unplayed / ${state.topics.length} total</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <input id="tfe-add-name" class="tfe-input" style="flex:1;min-width:160px;" maxlength="18" placeholder="Add human or bot name…" />
+              <button id="tfe-add-human" class="tfe-btn" type="button">+ Add Human</button>
+              <button id="tfe-add-bot" class="tfe-btn tfe-btn-cyan" type="button">+ Add Bot</button>
+            </div>
+
+            <div class="tfe-players-grid">
+              ${state.players.map((p, idx) => `
+                <div class="tfe-player-item">
+                  <div>
+                    <strong>${p.name}</strong>
+                    <span>${p.isBot ? `Bot · ${p.personality}` : "Human (Voice Chat)"}</span>
+                  </div>
+                  ${state.players.length > 4 ? `<button class="tfe-btn tfe-btn-sm" data-rm="${idx}" type="button">✕</button>` : ""}
+                </div>
+              `).join("")}
+            </div>
+
+            <p class="tfe-muted" style="margin:0.5rem 0 0;">
+              <strong>Exact Role Split:</strong> 4 players = 1 Real, 1 Fake, 2 Voters (0 Defenders) · 5–6 players = 1 Defender · 7–8 players = Host chooses 1 or 2 Defenders.
+            </p>
+
+            <div class="tfe-actions">
+              <button id="tfe-start-btn" class="tfe-btn tfe-btn-primary" style="padding:0.8rem 1.8rem;font-size:1rem;" type="button">Start Match</button>
+            </div>
+          `;
+
+          gid("tfe-rounds-sel").onchange = (e) => { state.maxRounds = Number(e.target.value); };
+          const defSel = gid("tfe-def-sel");
+          if (defSel) defSel.onchange = (e) => { state.defenderChoiceForLarge = Number(e.target.value); render(); };
+
+          gid("tfe-add-human").onclick = () => {
+            if (state.players.length >= 8) return toast("Max 8 players.");
+            const name = (gid("tfe-add-name").value || `Player ${state.players.length + 1}`).trim();
+            state.players.push({ id: "h" + Date.now(), name, isBot: false, score: 0, personality: "" });
+            render();
+          };
+          gid("tfe-add-bot").onclick = () => {
+            if (state.players.length >= 8) return toast("Max 8 players.");
+            const name = (gid("tfe-add-name").value || `Bot ${state.players.length + 1}`).trim();
+            const pers = PERSONALITIES[Math.floor(Math.random() * PERSONALITIES.length)];
+            state.players.push({ id: "b" + Date.now(), name, isBot: true, score: 0, personality: pers });
+            render();
+          };
+          stage.querySelectorAll("[data-rm]").forEach((btn) => {
+            btn.onclick = () => {
+              state.players.splice(Number(btn.dataset.rm), 1);
+              render();
+            };
+          });
+          gid("tfe-start-btn").onclick = startMatch;
+          return;
+        }
+
+        const topicBanner = `
+          <div class="tfe-topic-banner">
+            <span class="tfe-pill">${state.currentTopic.category} · ${state.currentTopic.difficulty}</span>
+            <h2>${state.currentTopic.title}</h2>
+            <p>${state.currentTopic.hook}</p>
+          </div>
+        `;
+
+        if (state.phase === "reveal") {
+          const p = state.players[state.revealIndex];
+          const role = state.roles[p.id];
+          const roleClass = role === "Real Expert" ? "role-real" : (role === "Fake Expert" ? "role-fake" : (role === "Defender" ? "role-defender" : "role-inv"));
+          stage.innerHTML = `
+            <div class="tfe-phase-bar">
+              <div><span class="tfe-pill cyan">Round ${state.round}/${state.maxRounds}</span><h3 style="margin-top:0.35rem;">Private Role Reveal (${state.revealIndex + 1}/${state.players.length})</h3></div>
+            </div>
+            ${topicBanner}
+            <div class="tfe-flip-wrap">
+              <div id="tfe-flip-card" class="tfe-flip-card ${state.cardFlipped ? "flipped" : ""}">
+                <div class="tfe-flip-face">
+                  <span class="tfe-muted">Pass screen to</span>
+                  <h2 style="font-size:1.9rem;margin:0.4rem 0;">${p.name}</h2>
+                  <p class="tfe-muted">Tap card to privately reveal your secret role</p>
+                </div>
+                <div class="tfe-flip-face tfe-flip-back ${roleClass}">
+                  <span class="tfe-pill">${p.name}</span>
+                  <h2 style="font-size:1.7rem;">${role}</h2>
+                  ${role === "Real Expert"
+                    ? `<div class="tfe-brief-box"><strong>Secret Expert Brief (read carefully):</strong><br/>${state.currentTopic.expertBrief}</div>`
+                    : role === "Fake Expert"
+                    ? `<p style="color:#fecdd3;font-size:0.94rem;margin:0;">You only know the public hook. Improvise and bluff convincingly!</p>`
+                    : role === "Defender"
+                    ? `<p style="color:#fde68a;font-size:0.94rem;margin:0;">You do NOT know who the Fake Expert is. Listen carefully, figure out who is bluffing, and secretly defend them!</p>`
+                    : `<p style="color:#cffafe;font-size:0.94rem;margin:0;">Listen to both speakers and vote for who you believe is the Real Expert.</p>`
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="tfe-actions">
+              <button id="tfe-hide-next" class="tfe-btn tfe-btn-primary" type="button">
+                ${state.revealIndex + 1 < state.players.length ? "Hide Card & Next Player" : "Start Explanation Spotlight"}
+              </button>
+            </div>
+          `;
+          gid("tfe-flip-card").onclick = () => {
+            state.cardFlipped = !state.cardFlipped;
+            beep(520, 0.06);
+            gid("tfe-flip-card").classList.toggle("flipped", state.cardFlipped);
+          };
+          gid("tfe-hide-next").onclick = () => {
+            state.cardFlipped = false;
+            if (state.revealIndex + 1 < state.players.length) {
+              state.revealIndex++;
+              render();
+            } else {
+              state.phase = "spotlight";
+              state.speakerIndex = 0;
+              const sp = state.players.find((x) => x.id === state.speakers[0]);
+              if (sp && sp.isBot) pushBotMsg(sp.name, generateBotSpeech(sp));
+              startTimer(75);
+              broadcastState();
+              render();
+            }
+          };
+          return;
+        }
+
+        if (state.phase === "spotlight") {
+          const sp = state.players.find((x) => x.id === state.speakers[state.speakerIndex]);
+          const botText = sp.isBot ? generateBotSpeech(sp) : "";
+          stage.innerHTML = `
+            <div class="tfe-phase-bar">
+              <div><span class="tfe-pill cyan">Round ${state.round}/${state.maxRounds}</span><h3 style="margin-top:0.35rem;">Explanation Spotlight (${state.speakerIndex + 1}/2)</h3></div>
+              <div id="tfe-timer-val" class="tfe-timer">1:15</div>
+            </div>
+            ${topicBanner}
+            <div class="tfe-spotlight">
+              <span class="tfe-pill ${sp.isBot ? "gold" : "green"}">${sp.isBot ? "Bot · Text Persuasion Only" : "Speaking Live on Discord / Phone Call"}</span>
+              <h2 style="font-size:2.1rem;margin:0.5rem 0 0.25rem;">${sp.name}</h2>
+              <p class="tfe-muted" style="margin:0;">
+                ${sp.isBot ? "This bot is pitching via text below (no voice message)." : "Explain the topic out loud on your external voice call!"}
+              </p>
+              ${sp.isBot ? `<div class="tfe-bot-speech">${botText}</div>` : ""}
+            </div>
+            <div class="tfe-actions">
+              <button id="tfe-pause-btn" class="tfe-btn" type="button">${state.timerPaused ? "Resume Timer" : "Pause Timer"}</button>
+              <button id="tfe-next-sp" class="tfe-btn tfe-btn-primary" type="button">
+                ${state.speakerIndex === 0 ? "Next Speaker" : "Open Discussion"}
+              </button>
+            </div>
+          `;
+          gid("tfe-pause-btn").onclick = () => {
+            state.timerPaused = !state.timerPaused;
+            gid("tfe-pause-btn").textContent = state.timerPaused ? "Resume Timer" : "Pause Timer";
+          };
+          gid("tfe-next-sp").onclick = () => {
+            if (state.speakerIndex === 0) {
+              state.speakerIndex = 1;
+              const nextSp = state.players.find((x) => x.id === state.speakers[1]);
+              if (nextSp && nextSp.isBot) pushBotMsg(nextSp.name, generateBotSpeech(nextSp));
+              startTimer(75);
+              broadcastState();
+              render();
+            } else {
+              state.phase = "discussion";
+              if (hasBots()) runBotDiscussionLines();
+              startTimer(120);
+              broadcastState();
+              render();
+            }
+          };
+          return;
+        }
+
+        if (state.phase === "discussion") {
+          const [s1, s2] = state.speakers.map((id) => state.players.find((p) => p.id === id));
+          stage.innerHTML = `
+            <div class="tfe-phase-bar">
+              <div><span class="tfe-pill cyan">Round ${state.round}/${state.maxRounds}</span><h3 style="margin-top:0.35rem;">Open Discussion / Cross-Examination</h3></div>
+              <div id="tfe-timer-val" class="tfe-timer">2:00</div>
+            </div>
+            ${topicBanner}
+            <div class="tfe-notice">
+              <span><strong>Talk outside the game:</strong> Interrogate <strong>${s1.name}</strong> and <strong>${s2.name}</strong> on <strong>Discord, phone call, or in person</strong>. ${hasBots() ? "Bots are responding by text only in the sidebar." : "No in-game human chatbox."}</span>
+            </div>
+            <div class="tfe-reactions">
+              <button class="tfe-btn" data-rx="Cap / Bluff!" type="button">Cap / Bluff!</button>
+              <button class="tfe-btn" data-rx="Sus" type="button">Sus</button>
+              <button class="tfe-btn" data-rx="Valid Point" type="button">Valid Point</button>
+            </div>
+            <div class="tfe-actions">
+              <button id="tfe-pause-btn" class="tfe-btn" type="button">${state.timerPaused ? "Resume Timer" : "Pause Timer"}</button>
+              <button id="tfe-go-vote" class="tfe-btn tfe-btn-primary" type="button">Proceed to Secret Voting</button>
+            </div>
+          `;
+          stage.querySelectorAll("[data-rx]").forEach((b) => {
+            b.onclick = () => {
+              beep(480, 0.05);
+              toast("Reaction: " + b.dataset.rx);
+              if (window.FakeExpertNet) window.FakeExpertNet.broadcast("reaction", { text: b.dataset.rx });
+            };
+          });
+          gid("tfe-pause-btn").onclick = () => {
+            state.timerPaused = !state.timerPaused;
+            gid("tfe-pause-btn").textContent = state.timerPaused ? "Resume Timer" : "Pause Timer";
+          };
+          gid("tfe-go-vote").onclick = () => {
+            clearInterval(timerInterval);
+            state.phase = "voting";
+            broadcastState();
+            render();
+          };
+          return;
+        }
+
+        if (state.phase === "voting") {
+          const [s1, s2] = state.speakers.map((id) => state.players.find((p) => p.id === id));
+          const humanVoters = state.players.filter((p) => !p.isBot && !state.speakers.includes(p.id));
+          stage.innerHTML = `
+            <div class="tfe-phase-bar">
+              <div><span class="tfe-pill cyan">Round ${state.round}/${state.maxRounds}</span><h3 style="margin-top:0.35rem;">Secret Voting</h3></div>
+            </div>
+            ${topicBanner}
+            <p class="tfe-muted">Every Investigator and Defender votes for who they believe is the <strong>Real Expert</strong>. Experts do not vote.</p>
+            ${humanVoters.length === 0
+              ? `<div class="tfe-notice"><span>All human players are speaking this round. Ready to reveal bot votes!</span></div>`
+              : humanVoters.map((v) => `
+                <div style="margin-bottom:1rem;">
+                  <div class="tfe-label">${v.name}'s Vote</div>
+                  <div class="tfe-vote-grid">
+                    ${[s1, s2].map((sp) => `
+                      <div class="tfe-vote-card ${state.votes[v.id] === sp.id ? "selected" : ""}" data-voter="${v.id}" data-target="${sp.id}">
+                        <h3 style="font-size:1.15rem;">${sp.name}</h3>
+                        <span class="tfe-muted">Real Expert?</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")
+            }
+            <div class="tfe-actions">
+              <button id="tfe-reveal-btn" class="tfe-btn tfe-btn-primary" type="button">Reveal Roles & Score Round</button>
+            </div>
+          `;
+          stage.querySelectorAll(".tfe-vote-card").forEach((card) => {
+            card.onclick = () => {
+              state.votes[card.dataset.voter] = card.dataset.target;
+              beep(620, 0.05);
+              if (window.FakeExpertNet) {
+                window.FakeExpertNet.broadcast("vote", { voterId: card.dataset.voter, targetId: card.dataset.target });
+              }
+              render();
+            };
+          });
+          gid("tfe-reveal-btn").onclick = finalizeRound;
+          return;
+        }
+
+        if (state.phase === "results") {
+          const rep = state.lastRoundReport;
+          const sorted = [...state.players].sort((a, b) => b.score - a.score);
+          stage.innerHTML = `
+            <div class="tfe-phase-bar">
+              <div><span class="tfe-pill green">Round ${state.round} Reveal</span><h2 style="margin-top:0.35rem;">${state.currentTopic.title}</h2></div>
+            </div>
+            <div class="tfe-brief-box" style="margin-bottom:1rem;">
+              <strong>Full Expert Brief:</strong><br/>${state.currentTopic.expertBrief}
+            </div>
+            <table class="tfe-table">
+              <thead><tr><th>Player</th><th>Secret Role</th><th>Badge</th><th>+Pts</th><th>Total</th></tr></thead>
+              <tbody>
+                ${sorted.map((p) => {
+                  const r = state.roles[p.id];
+                  const cls = r === "Real Expert" ? "green" : (r === "Fake Expert" ? "red" : (r === "Defender" ? "gold" : "cyan"));
+                  return `<tr>
+                    <td><strong>${p.name}</strong></td>
+                    <td><span class="tfe-pill ${cls}">${r}</span></td>
+                    <td class="tfe-muted">${rep.badges[p.id]}</td>
+                    <td>+${rep.deltas[p.id]}</td>
+                    <td><strong>${p.score}</strong></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+            <div class="tfe-actions">
+              <button id="tfe-next-round" class="tfe-btn tfe-btn-primary" type="button">
+                ${state.round < state.maxRounds ? `Start Round ${state.round + 1}` : "View Final Standings"}
+              </button>
+            </div>
+          `;
+          gid("tfe-next-round").onclick = () => {
+            if (state.round < state.maxRounds) {
+              state.round++;
+              startRound();
+            } else {
+              state.phase = "final";
+              render();
+            }
+          };
+          return;
+        }
+
+        if (state.phase === "final") {
+          const sorted = [...state.players].sort((a, b) => b.score - a.score);
+          stage.innerHTML = `
+            <div style="text-align:center;margin-bottom:1rem;">
+              <span class="tfe-pill gold">Match Complete</span>
+              <h2 style="font-size:2rem;margin:0.4rem 0;">Winner: ${sorted[0].name}</h2>
+              <p class="tfe-muted">Final score after ${state.maxRounds} rounds</p>
+            </div>
+            <table class="tfe-table">
+              <thead><tr><th>Rank</th><th>Player</th><th>Score</th></tr></thead>
+              <tbody>
+                ${sorted.map((p, i) => `<tr><td>#${i + 1}</td><td><strong>${p.name}</strong></td><td><strong>${p.score}</strong></td></tr>`).join("")}
+              </tbody>
+            </table>
+            <div class="tfe-actions">
+              <button id="tfe-back-lobby" class="tfe-btn tfe-btn-primary" type="button">Play Again</button>
+            </div>
+          `;
+          gid("tfe-back-lobby").onclick = () => {
+            state.phase = "lobby";
+            render();
+          };
+        }
+      }
+
+      // Wire Modals
+      gid("tfe-open-topics").onclick = () => { updateTopicCounts(); gid("tfe-topics-modal").hidden = false; };
+      gid("tfe-close-topics").onclick = () => { gid("tfe-topics-modal").hidden = true; };
+      gid("tfe-open-settings").onclick = () => {
+        gid("tfe-bot-diff").value = state.settings.difficulty;
+        gid("tfe-sound-toggle").value = state.settings.sound;
+        gid("tfe-ai-endpoint").value = state.settings.endpoint || "";
+        gid("tfe-ai-key").value = state.settings.apiKey || "";
+        gid("tfe-settings-modal").hidden = false;
+      };
+      gid("tfe-close-settings").onclick = () => { gid("tfe-settings-modal").hidden = true; };
+      gid("tfe-save-settings").onclick = () => {
+        state.settings = {
+          difficulty: gid("tfe-bot-diff").value,
+          sound: gid("tfe-sound-toggle").value,
+          endpoint: gid("tfe-ai-endpoint").value.trim(),
+          apiKey: gid("tfe-ai-key").value.trim()
+        };
+        localStorage.setItem(LS_SETTINGS, JSON.stringify(state.settings));
+        gid("tfe-settings-modal").hidden = true;
+        toast("Settings saved.");
+      };
+
+      gid("tfe-file-input").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const txt = await file.text();
+        try {
+          const parsed = parseTopicsText(txt);
+          if (parsed.length === 0) return toast("No valid topics found in file.");
+          state.topics = parsed;
+          state.topicSource = file.name + " (uploaded)";
+          localStorage.setItem(LS_TOPICS, JSON.stringify(parsed));
+          updateTopicCounts();
+          toast("Loaded " + parsed.length + " topics (blind mode).");
+          render();
+        } catch (err) {
+          toast("Could not parse file. Check format.");
+        }
+      };
+
+      gid("tfe-reset-history").onclick = () => {
+        state.playedIds = [];
+        localStorage.setItem(LS_PLAYED, "[]");
+        updateTopicCounts();
+        toast("Played topic history cleared.");
+      };
+      gid("tfe-reload-file").onclick = autoFetchTopics;
+
+      // Boot
+      autoFetchTopics();
+      render();
+    })();
+  </script>
+</body>
+</html>
