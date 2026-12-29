@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Speak | Cricket from Nepal</title><link rel="icon" href="newlogo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="sports.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="sports-config.js"></script></head><body>
+<header><div class="wrap"><a class="brand" href="sports.html"><img src="newlogo.png" alt="">Sports Speak</a>
+<a href="index.html">Portfolio</a>
+<button onclick="toggleTheme()">Light / dark</button></div></header>
+<script src="social.js"></script>
+<main class="wrap">
+<section><h2>Latest stories</h2><input id="search" type="search" placeholder="Search stories" aria-label="Search stories"><div id="chips" class="chips"></div><div id="list" class="stories"><p>Loading stories…</p></div><button id="more" hidden>Load more</button></section>
+<section><h2>Featured players</h2><div class="players"><figure><img src="SandeepLamichhane.jpg" alt="Sandeep Lamichhane"><h3>Sandeep Lamichhane</h3><p>Leg Spinner</p></figure>
+<figure><img src="DSAiree.jpg" alt="Dipendra Singh Airee"><h3>Dipendra Singh Airee</h3><p>Best All-Rounder In The World!</p></figure>
+<figure><img src="SompalKami.jpg" alt="Sompal Kami"><h3>Sompal Kami</h3><p>Medium Pacer</p></figure>
+<figure><img src="KushalBhurtel.jpg" alt="Kushal Bhurtel"><h3>Kushal Bhurtel</h3><p>Opening Batsman</p></figure>
+<figure><img src="RohitPaudel.jpg" alt="Rohit Paudel"><h3>Rohit Paudel</h3><p>Classical Batsman</p></figure>
+<figure><img src="KaranKC.jpg" alt="Karan KC"><h3>Karan KC</h3><p>Medium Pacer</p></figure>
+<figure><img src="GulshanJha.jfif" alt="Gulshan Jha"><h3>Gulshan Jha</h3><p>All-Rounder</p></figure>
+<figure><img src="Asif Sheikh.jfif" alt="Asif Sheikh"><h3>Asif Sheikh</h3><p>Classical Batsman</p></figure>
+</div></section>
+<section><h2>Cricket events</h2><div class="stories"><div class="story"><h3>T20 World Cup 2026</h3><p>Nepal’s journey in global cricket.</p></div><div class="story"><h3>Nepal Premier League</h3><p>Rise of franchise cricket in Nepal.</p></div></div></section></main>
+<footer><div class="wrap">Email: <a href="mailto:prayatnabhandari5@gmail.com">prayatnabhandari5@gmail.com</a></div></footer>
+<script>
+(async () => {
+  const box = $("#list"), note = (t) => box.replaceChildren(el("p", t));
+  if (!db) return note("No stories yet.");
+  const { data, error } = await db.from("articles").select("id,title,summary,category,cover_url,created_at").eq("published", true).order("created_at", { ascending: false }).limit(500);
+  if (error) return note("Stories could not load. Please refresh.");
+  let category = "All", shown = 9;
+  const draw = () => {
+    const words = $("#search").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const found = data.filter((a) => (category === "All" || a.category === category) && words.every((w) => `${a.title} ${a.summary} ${a.category}`.toLowerCase().includes(w)));
+    $("#more").hidden = found.length <= shown;
+    if (!found.length) return note("No matching stories.");
+    box.replaceChildren(...found.slice(0, shown).map((a) => {
+      const link = el("a", "", "story"); link.href = "article.html?id=" + a.id;
+      if (a.cover_url) link.append(Object.assign(el("img"), { src: a.cover_url, alt: "", loading: "lazy" }));
+      link.append(el("small", a.category + ", " + day(a.created_at)), el("h3", a.title), el("p", a.summary));
+      return link;
+    }));
+  };
+  ["All", ...new Set(data.map((a) => a.category))].forEach((c) => {
+    const chip = el("button", c);
+    chip.setAttribute("aria-pressed", c === category);
+    chip.onclick = () => {
+      category = c; shown = 9;
+      [...$("#chips").children].forEach((x) => x.setAttribute("aria-pressed", x === chip));
+      draw();
+    };
+    $("#chips").append(chip);
+  });
+  $("#search").oninput = () => { shown = 9; draw(); };
+  $("#more").onclick = () => { shown += 9; draw(); };
+  draw();
+})();
+</script></body></html>
