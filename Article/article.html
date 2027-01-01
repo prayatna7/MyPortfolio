@@ -15,16 +15,17 @@
 (async () => {
   const id = parseInt(new URLSearchParams(location.search).get("id"), 10);
   // A link without a story number, or to a removed story, goes to the story list.
-  if (!db || !id) return location.replace("sports.html");
+  if (!db || !id) return location.replace("sports.html?pick");
   const { data: a, error } = await db.from("articles").select("*").eq("id", id).maybeSingle();
   if (error) {
     const retry = el("button", "Try again");
     retry.onclick = () => location.reload();
     return $("#post").replaceChildren(el("p", "This story could not load."), retry);
   }
-  if (!a) return location.replace("sports.html");
+  if (!a) return location.replace("sports.html?pick");
   document.head.append(Object.assign(el("link"), { rel: "canonical", href: location.origin + location.pathname + "?id=" + a.id }));
   document.title = a.title + " | Sports Speak";
+  document.head.append(Object.assign(el("meta"), { name: "description", content: a.summary }));
   $("#post").replaceChildren(el("small", a.category + ", " + day(a.created_at)), el("h1", a.title), el("p", a.summary, "lead"),
     el("div", `By Prayatna Bhandari · ${Math.max(1, Math.round(a.body.split(/\s+/).length / 200))} min read`, "meta"));
   if (a.cover_url) $("#post").append(Object.assign(el("img"), { src: a.cover_url, alt: "" }));
